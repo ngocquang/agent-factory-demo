@@ -1,0 +1,36 @@
+.desk {
+  padding: clamp(0.75rem, 0.2rem + 3vw, 3.5rem) clamp(0.5rem, 0.1rem + 2.4vw, 2rem) 7rem;
+}
+
+.sheet {
+  position: relative;
+  max-width: var(--sheet-width);
+  margin-inline: auto;
+  padding: var(--sheet-pad) var(--sheet-pad) calc(var(--sheet-pad) * 0.6);
+  background: var(--paper);
+  border-radius: 2px;
+  box-shadow: var(--shadow-sheet);
+}
+
+.pages {
+  position: relative;
+  perspective: 1400px;
+}
+
+.page {
+  position: relative;
+  transform-origin: 0 50%;
+}
+
+.page-section {
+  position: relative;
+}
+
+.nothing-done {
+  margin: 0;
+  padding: var(--space-6) 0 var(--space-5);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  color: var(--ink-soft);
+}
