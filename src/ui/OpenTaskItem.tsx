@@ -1,5 +1,5 @@
 import { Reorder, useDragControls, useReducedMotion } from 'motion/react'
-import { useEffect, useEffectEvent, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import type { LocalDate, Task, TaskList } from '../domain/types.ts'
 import { STRIKE_HOLD_MS, dragLift, rowExit, rowTransition, rowVariants } from '../app/motion.ts'
 import type { TaskActions } from '../app/taskActions.ts'
@@ -20,13 +20,25 @@ export function OpenTaskItem({ task, list, lists, today, editing, enterDelay, ac
   const controls = useDragControls()
   const reduceMotion = useReducedMotion()
   const [striking, setStriking] = useState(false)
-  const complete = useEffectEvent(() => actions.complete(list, task.id))
+  const pending = useRef(false)
+  const complete = useEffectEvent(() => {
+    if (!pending.current) return
+    pending.current = false
+    actions.complete(list, task.id)
+  })
+  const completeOnLeave = useEffectEvent(() => {
+    if (!pending.current) return
+    pending.current = false
+    actions.dispatch({ type: 'task/completed', taskId: task.id, at: Date.now() })
+  })
 
   useEffect(() => {
     if (!striking) return
     const timer = window.setTimeout(complete, reduceMotion === true ? 0 : STRIKE_HOLD_MS)
     return () => window.clearTimeout(timer)
   }, [striking, reduceMotion])
+
+  useEffect(() => () => completeOnLeave(), [])
 
   return (
     <Reorder.Item
@@ -57,6 +69,7 @@ export function OpenTaskItem({ task, list, lists, today, editing, enterDelay, ac
         handle={<DragHandle controls={controls} />}
         onToggle={() => {
           if (!striking) actions.tick()
+          pending.current = !striking
           setStriking(!striking)
         }}
         actions={actions}
