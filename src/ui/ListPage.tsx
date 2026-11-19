@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import type { LocalDate, TaskId, TaskList } from '../domain/types.ts'
+import type { Point } from '../app/geometry.ts'
 import { PAGE_ENTRY_MS, layoutSpring } from '../app/motion.ts'
 import { pageSections } from '../app/page.ts'
 import type { Filter, PageSection } from '../app/page.ts'
@@ -19,7 +20,7 @@ type ListPageProps = {
   readonly doneOpen: boolean
   readonly onToggleDone: () => void
   readonly stamp: boolean
-  readonly onStamped: () => void
+  readonly onStamped: (center: Point) => void
   readonly actions: TaskActions
 }
 

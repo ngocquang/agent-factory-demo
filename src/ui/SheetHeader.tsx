@@ -1,7 +1,7 @@
 import type { RefObject } from 'react'
 import type { LocalDate } from '../domain/types.ts'
 import { todayHeading } from '../app/dates.ts'
-import { HelpGlyph } from './icons.tsx'
+import { HelpGlyph, SoundGlyph } from './icons.tsx'
 import { SearchField } from './SearchField.tsx'
 import './SheetHeader.css'
 
@@ -10,10 +10,12 @@ type SheetHeaderProps = {
   readonly query: string
   readonly searchRef: RefObject<HTMLInputElement | null>
   readonly onQuery: (query: string) => void
+  readonly soundOn: boolean
+  readonly onSound: (on: boolean) => void
   readonly onHelp: () => void
 }
 
-export function SheetHeader({ today, query, searchRef, onQuery, onHelp }: SheetHeaderProps) {
+export function SheetHeader({ today, query, searchRef, onQuery, soundOn, onSound, onHelp }: SheetHeaderProps) {
   return (
     <header className="sheet-header">
       <h1 className="wordmark">Sổ Mực</h1>
@@ -22,9 +24,13 @@ export function SheetHeader({ today, query, searchRef, onQuery, onHelp }: SheetH
       </p>
       <div className="sheet-tools">
         <SearchField query={query} inputRef={searchRef} onChange={onQuery} />
-        <button type="button" className="help-button" aria-haspopup="dialog" aria-keyshortcuts="?" onClick={onHelp}>
+        <button type="button" className="tool-button" aria-pressed={soundOn} onClick={() => onSound(!soundOn)}>
+          <SoundGlyph on={soundOn} />
+          <span className="tool-label">Âm thanh</span>
+        </button>
+        <button type="button" className="tool-button" aria-haspopup="dialog" aria-keyshortcuts="?" onClick={onHelp}>
           <HelpGlyph />
-          <span className="help-label">Phím tắt</span>
+          <span className="tool-label">Phím tắt</span>
         </button>
       </div>
     </header>

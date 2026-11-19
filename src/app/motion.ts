@@ -8,6 +8,8 @@ export const EASE_INK: Bezier = [0.55, 0.06, 0.32, 1]
 
 export const STRIKE_HOLD_MS = 460
 
+export const SEAL_LAND_MS = 230
+
 export const layoutSpring: Transition = { type: 'spring', visualDuration: 0.34, bounce: 0.12 }
 
 export const pageVariants: Variants = {

@@ -1,9 +1,10 @@
-import { AnimatePresence, MotionConfig, motion } from 'motion/react'
+import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { newListId, newTaskId } from './domain/ids.ts'
 import { searchTasks } from './domain/search.ts'
 import type { DeleteTarget, ListId, ListName, TaskId, TaskTitle } from './domain/types.ts'
 import { completesList, doneTasks, findTask, openTasks, planDelete } from './domain/workspace.ts'
+import type { Point } from './app/geometry.ts'
 import { deleteMessage } from './app/labels.ts'
 import { pageVariants, resultsVariants } from './app/motion.ts'
 import type { Filter } from './app/page.ts'
@@ -15,14 +16,20 @@ import { useTaskFocus } from './app/useTaskFocus.ts'
 import { TOAST_MS } from './app/toast.ts'
 import type { ToastNote } from './app/toast.ts'
 import { useActiveList } from './app/useActiveList.ts'
+import { usePointerLight } from './app/usePointerLight.ts'
+import { useSound } from './app/useSound.ts'
 import { useToday } from './app/useToday.ts'
 import { useWorkspace } from './app/useWorkspace.ts'
 import { AddTaskForm } from './ui/AddTaskForm.tsx'
+import { Confetti } from './ui/Confetti.tsx'
+import type { Burst } from './ui/Confetti.tsx'
+import { InkWash } from './ui/InkWash.tsx'
 import { ListPage } from './ui/ListPage.tsx'
 import { ListTabs } from './ui/ListTabs.tsx'
 import { HelpSheet } from './ui/HelpSheet.tsx'
 import { CorruptNote, SaveBanner } from './ui/Notices.tsx'
 import { PageFooter } from './ui/PageFooter.tsx'
+import { PointerLamp } from './ui/PointerLamp.tsx'
 import { SearchResults } from './ui/SearchResults.tsx'
 import { SheetHeader } from './ui/SheetHeader.tsx'
 import { Toast } from './ui/Toast.tsx'
@@ -40,10 +47,15 @@ export default function App() {
   const [toast, setToast] = useState<ToastNote | null>(null)
   const [query, setQuery] = useState('')
   const [helpOpen, setHelpOpen] = useState(false)
+  const [burst, setBurst] = useState<Burst | null>(null)
   const toastCount = useRef(0)
   const addInputRef = useRef<HTMLInputElement>(null)
   const searchInputRef = useRef<HTMLInputElement>(null)
   const focusTask = useTaskFocus()
+  const sheetRef = useRef<HTMLElement>(null)
+  const light = usePointerLight(sheetRef)
+  const playCue = useSound(workspace.soundOn)
+  const reduceMotion = useReducedMotion() === true
 
   const list = workspace.lists.find((candidate) => candidate.id === activeId) ?? workspace.lists[0]
   const editingTaskId = editingId !== null && findTask(workspace, editingId) !== null ? editingId : null
@@ -102,6 +114,12 @@ export default function App() {
     focusTask({ id: taskId, section: null }, true)
   }
 
+  function sealLanded(center: Point) {
+    setStampFor(null)
+    playCue('stamp')
+    if (!reduceMotion) setBurst({ id: Date.now(), origin: center })
+  }
+
   function addTask(title: TaskTitle) {
     setQuery('')
     dispatch({ type: 'task/added', listId: list.id, id: newTaskId(), title, at: Date.now() })
@@ -123,6 +141,7 @@ export default function App() {
       dispatch({ type: 'task/completed', taskId, at: Date.now() })
       if (sealing) setStampFor(taskList.id)
     },
+    tick: () => playCue('tick'),
     remove: (taskId) => remove({ kind: 'task', taskId }),
     startEdit: (taskId) => setEditingId(taskId),
     stopEdit: (returnFocus) => {
@@ -154,15 +173,18 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <InkWash />
       {saveFailed && <SaveBanner />}
       <main className="desk">
-        <article className="sheet" aria-label="Sổ Mực">
+        <motion.article ref={sheetRef} className="sheet" aria-label="Sổ Mực" style={light.tilt}>
           {corruptNoticeOpen && <CorruptNote onClose={closeCorruptNotice} />}
           <SheetHeader
             today={today}
             query={query}
             searchRef={searchInputRef}
             onQuery={changeQuery}
+            soundOn={workspace.soundOn}
+            onSound={(on) => dispatch({ type: 'sound/set', on })}
             onHelp={() => setHelpOpen(true)}
           />
           <ListTabs
@@ -208,7 +230,7 @@ export default function App() {
                     doneOpen={doneOpen}
                     onToggleDone={() => setDoneOpen((value) => !value)}
                     stamp={stampFor === list.id}
-                    onStamped={() => setStampFor(null)}
+                    onStamped={sealLanded}
                     actions={actions}
                   />
                 </motion.section>
@@ -222,8 +244,10 @@ export default function App() {
             onFilter={setFilter}
             onClearDone={() => remove({ kind: 'done', listId: list.id })}
           />
-        </article>
+        </motion.article>
       </main>
+      {light.enabled && <PointerLamp lamp={light.lamp} />}
+      {burst !== null && <Confetti key={burst.id} burst={burst} onDone={() => setBurst(null)} />}
       <Toast note={toast} onUndo={undo} />
       <HelpSheet open={helpOpen} onClose={() => setHelpOpen(false)} />
     </MotionConfig>

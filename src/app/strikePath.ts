@@ -13,7 +13,7 @@ function hashOf(text: string): number {
   return hash >>> 0
 }
 
-function randomFrom(seed: number): () => number {
+export function randomFrom(seed: number): () => number {
   let state = seed
   return () => {
     state = (state + 0x6d2b79f5) | 0

@@ -12,6 +12,17 @@
   box-shadow: var(--shadow-sheet);
 }
 
+.sheet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--grain);
+  background-size: 180px 180px;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
 .pages {
   position: relative;
   perspective: 1400px;

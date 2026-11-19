@@ -55,7 +55,10 @@ export function OpenTaskItem({ task, list, lists, today, editing, enterDelay, ac
         checked={striking}
         fresh={striking}
         handle={<DragHandle controls={controls} />}
-        onToggle={() => setStriking((value) => !value)}
+        onToggle={() => {
+          if (!striking) actions.tick()
+          setStriking(!striking)
+        }}
         actions={actions}
       />
     </Reorder.Item>

@@ -101,3 +101,17 @@ export function HelpGlyph() {
     </svg>
   )
 }
+
+export function SoundGlyph({ on }: { readonly on: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" className="glyph sound-glyph" data-on={on || undefined}>
+      <path
+        d="M4.6 9.6c1.2-.1 2.4-.1 3.6-.1l4.4-3.7c.4-.3.9 0 .9.5l.1 11.4c0 .5-.6.8-1 .4l-4.4-3.7c-1.2 0-2.4 0-3.6-.1-.4 0-.7-.4-.7-.8l.1-3.2c0-.4.3-.7.6-.7z"
+        strokeWidth="1.5"
+      />
+      <path className="sound-wave" pathLength={1} d="M16.3 9.2c1 1.6 1 3.9 0 5.6" strokeWidth="1.6" />
+      <path className="sound-wave sound-wave-far" pathLength={1} d="M18.9 6.8c2 3 2 7.4-.1 10.4" strokeWidth="1.6" />
+      <path className="sound-mute" pathLength={1} d="M16.6 9.8c1.3 1.4 2.7 2.9 4 4.4M20.6 9.7c-1.3 1.5-2.7 3-4 4.5" strokeWidth="1.6" />
+    </svg>
+  )
+}

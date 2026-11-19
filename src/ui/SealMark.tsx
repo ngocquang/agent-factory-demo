@@ -1,23 +1,39 @@
 import { motion } from 'motion/react'
-import { useId, useState } from 'react'
+import { useEffect, useEffectEvent, useId, useRef, useState } from 'react'
+import type { Point } from '../app/geometry.ts'
+import { SEAL_LAND_MS } from '../app/motion.ts'
 import './SealMark.css'
 
 type SealMarkProps = {
   readonly stamp: boolean
-  readonly onStamped: () => void
+  readonly onStamped: (center: Point) => void
 }
 
 export function SealMark({ stamp, onStamped }: SealMarkProps) {
   const [stamped] = useState(stamp)
   const wearId = useId()
+  const sealRef = useRef<HTMLDivElement>(null)
+  const land = useEffectEvent(() => {
+    const seal = sealRef.current
+    if (seal === null) return
+    const box = seal.getBoundingClientRect()
+    onStamped({ x: box.left + box.width / 2, y: box.top + box.height / 2 })
+  })
+
+  useEffect(() => {
+    if (!stamped) return
+    const timer = window.setTimeout(land, SEAL_LAND_MS)
+    return () => window.clearTimeout(timer)
+  }, [stamped])
+
   return (
     <div className="seal-block">
       <motion.div
+        ref={sealRef}
         className="seal"
         initial={stamped ? { opacity: 0, scale: 1.6, rotate: -16 } : false}
         animate={{ opacity: 1, scale: 1, rotate: -6 }}
         transition={{ type: 'spring', visualDuration: 0.3, bounce: 0.34 }}
-        onAnimationComplete={onStamped}
       >
         <svg viewBox="0 0 120 120" className="seal-art" role="img" aria-label="Dấu son: mọi việc đã xong">
           <defs>
