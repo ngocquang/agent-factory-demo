@@ -52,9 +52,9 @@ export function TaskBody({
         {editing ? (
           <TitleEditor
             title={task.title}
-            onSave={(title) => {
+            onSave={(title, byKey) => {
               dispatch({ type: 'task/renamed', taskId: task.id, title })
-              actions.stopEdit()
+              actions.stopEdit(byKey)
             }}
             onCancel={actions.stopEdit}
           />

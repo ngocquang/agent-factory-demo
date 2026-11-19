@@ -26,6 +26,9 @@ export function DoneTaskItem({ task, list, lists, today, editing, enterDelay, ac
       exit={rowExit}
       transition={rowTransition}
       className="task-item"
+      tabIndex={-1}
+      data-task-id={task.id}
+      data-section="done"
     >
       <TaskBody
         task={task}

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { parseWorkspace } from '../domain/parse.ts'
 import type { Workspace } from '../domain/types.ts'
 import { planDelete } from '../domain/workspace.ts'
-import { deleteMessage } from './labels.ts'
+import { deleteMessage, noMatchMessage } from './labels.ts'
 
 function workspace(): Workspace {
   const parsed = parseWorkspace({
@@ -38,5 +38,11 @@ describe('deleteMessage', () => {
 
   it('names the deleted list', () => {
     expect(messageFor({ kind: 'list', listId: workspace().lists[0].id })).toBe('Đã xoá danh sách «Nhà»')
+  })
+})
+
+describe('noMatchMessage', () => {
+  it('quotes the search text', () => {
+    expect(noMatchMessage('viec nha')).toBe('Không tìm thấy việc nào khớp «viec nha».')
   })
 })

@@ -79,3 +79,25 @@ export function CheckGlyph() {
     </svg>
   )
 }
+
+export function SearchGlyph() {
+  return (
+    <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" className="glyph">
+      <path
+        d="M10.6 4.6c3.6-.2 6.2 2.6 6 6.1-.2 3.4-2.8 5.6-6.2 5.5-3.3-.1-5.8-2.7-5.6-6 .2-3 2.2-5.4 5.8-5.6zM15.4 15.6c1.4 1.5 2.9 3 4.3 4.6"
+        strokeWidth="1.6"
+      />
+    </svg>
+  )
+}
+
+export function HelpGlyph() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" className="glyph">
+      <path
+        d="M12.1 3.6c4.7-.1 8.4 3.6 8.3 8.4-.1 4.6-3.8 8.3-8.4 8.2-4.7-.1-8.3-3.7-8.2-8.4.1-4.4 3.5-8 8.3-8.2zM9.5 9.6c.1-1.6 1.2-2.5 2.6-2.5 1.5 0 2.5.9 2.4 2.2-.1 1.6-1.8 1.9-2.4 3.1-.2.3-.2.7-.2 1.1M12 16.3l.1.1"
+        strokeWidth="1.6"
+      />
+    </svg>
+  )
+}

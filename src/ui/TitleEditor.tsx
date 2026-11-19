@@ -4,8 +4,8 @@ import type { TaskTitle } from '../domain/types.ts'
 
 type TitleEditorProps = {
   readonly title: TaskTitle
-  readonly onSave: (title: TaskTitle) => void
-  readonly onCancel: () => void
+  readonly onSave: (title: TaskTitle, byKey: boolean) => void
+  readonly onCancel: (byKey: boolean) => void
 }
 
 export function TitleEditor({ title, onSave, onCancel }: TitleEditorProps) {
@@ -19,12 +19,12 @@ export function TitleEditor({ title, onSave, onCancel }: TitleEditorProps) {
     field.setSelectionRange(field.value.length, field.value.length)
   }, [])
 
-  function finish(save: boolean) {
+  function finish(save: boolean, byKey: boolean) {
     if (settled.current) return
     settled.current = true
     const next = save ? parseTaskTitle(fieldRef.current?.value ?? '') : null
-    if (next === null) onCancel()
-    else onSave(next)
+    if (next === null) onCancel(byKey)
+    else onSave(next, byKey)
   }
 
   return (
@@ -39,13 +39,13 @@ export function TitleEditor({ title, onSave, onCancel }: TitleEditorProps) {
         if (event.nativeEvent.isComposing) return
         if (event.key === 'Enter') {
           event.preventDefault()
-          finish(true)
+          finish(true, true)
         } else if (event.key === 'Escape') {
           event.preventDefault()
-          finish(false)
+          finish(false, true)
         }
       }}
-      onBlur={() => finish(true)}
+      onBlur={() => finish(true, false)}
     />
   )
 }

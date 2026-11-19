@@ -43,6 +43,8 @@ export function OpenTaskItem({ task, list, lists, today, editing, enterDelay, ac
       transition={rowTransition}
       whileDrag={dragLift}
       className="task-item"
+      data-task-id={task.id}
+      data-section="open"
     >
       <TaskBody
         task={task}

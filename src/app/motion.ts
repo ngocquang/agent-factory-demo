@@ -37,3 +37,21 @@ export const rowTransition: Transition = { layout: layoutSpring }
 export const rowExit = { opacity: 0, x: -18, transition: { duration: 0.2, ease: EASE_IN } }
 
 export const dragLift = { scale: 1.015, boxShadow: '0 14px 28px -18px rgb(43 36 26 / 0.55)' }
+
+export const resultsVariants: Variants = {
+  enter: { opacity: 0, y: 8 },
+  center: { opacity: 1, y: 0, transition: { duration: 0.26, ease: EASE_OUT, delay: 0.1 } },
+  exit: { opacity: 0, transition: { duration: 0.14, ease: EASE_IN } },
+}
+
+export const resultDelay = (index: number): number => Math.min(index, 8) * 0.03
+
+export const helpVariants: Variants = {
+  hidden: { opacity: 0, transition: { duration: 0.15, ease: EASE_IN } },
+  shown: { opacity: 1, transition: { duration: 0.25, ease: EASE_OUT } },
+}
+
+export const helpCardVariants: Variants = {
+  hidden: { opacity: 0, y: 8, scale: 0.96, transition: { duration: 0.15, ease: EASE_IN } },
+  shown: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.25, ease: EASE_OUT } },
+}

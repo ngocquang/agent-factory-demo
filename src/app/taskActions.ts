@@ -6,5 +6,5 @@ export type TaskActions = {
   readonly complete: (list: TaskList, taskId: TaskId) => void
   readonly remove: (taskId: TaskId) => void
   readonly startEdit: (taskId: TaskId) => void
-  readonly stopEdit: () => void
+  readonly stopEdit: (returnFocus: boolean) => void
 }
