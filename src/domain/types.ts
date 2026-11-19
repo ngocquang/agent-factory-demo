@@ -30,7 +30,11 @@ export type Workspace = {
   readonly soundOn: boolean
 }
 
-export type RemovedTask = { readonly task: Task; readonly index: number }
+export type RemovedTask = {
+  readonly task: Task
+  readonly index: number
+  readonly afterId: TaskId | null
+}
 
 export type Action =
   | { type: 'task/added'; listId: ListId; id: TaskId; title: TaskTitle; at: number }

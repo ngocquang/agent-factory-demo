@@ -3,9 +3,13 @@ import type { Task, TaskList, Workspace } from './types.ts'
 export type SearchGroup = { readonly list: TaskList; readonly tasks: readonly Task[] }
 
 export function foldText(text: string): string {
-  throw new Error('not implemented: lower case, no diacritics, đ becomes d')
+  return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd')
 }
 
 export function searchTasks(workspace: Workspace, query: string): SearchGroup[] {
-  throw new Error('not implemented: folded substring match on the title, lists without a match are left out')
+  const needle = foldText(query).trim()
+  if (needle === '') return []
+  return workspace.lists
+    .map((list) => ({ list, tasks: list.tasks.filter((task) => foldText(task.title).includes(needle)) }))
+    .filter((group) => group.tasks.length > 0)
 }
