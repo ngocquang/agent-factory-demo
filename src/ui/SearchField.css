@@ -74,8 +74,9 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  min-width: var(--touch);
+  min-height: var(--touch);
+  margin-block: -1px;
   border-radius: var(--radius);
   color: var(--ink-soft);
   animation: search-clear-in var(--dur-ui) var(--ease-out) both;

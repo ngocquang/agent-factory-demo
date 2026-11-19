@@ -166,6 +166,8 @@
 
 @media (max-width: 34rem) {
   .tab-new {
+    justify-content: center;
+    min-width: var(--touch);
     padding: 0 12px;
   }
 

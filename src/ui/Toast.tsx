@@ -5,7 +5,7 @@ import './Toast.css'
 
 type ToastProps = {
   readonly note: ToastNote | null
-  readonly onUndo: () => void
+  readonly onUndo: (hadFocus: boolean) => void
 }
 
 export function Toast({ note, onUndo }: ToastProps) {
@@ -21,7 +21,7 @@ export function Toast({ note, onUndo }: ToastProps) {
             exit={{ opacity: 0, y: 10, transition: { duration: 0.18, ease: EASE_IN } }}
           >
             <p className="toast-message">{note.message}</p>
-            <button type="button" className="toast-undo" onClick={onUndo}>
+            <button type="button" className="toast-undo" onClick={(event) => onUndo(document.activeElement === event.currentTarget)}>
               Hoàn tác
             </button>
             <span className="toast-timer" aria-hidden="true" />

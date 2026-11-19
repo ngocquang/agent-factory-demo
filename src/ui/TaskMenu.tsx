@@ -17,7 +17,7 @@ export function TaskMenu({ task, listId, lists, actions }: TaskMenuProps) {
     kind: 'action',
     key: list.id,
     label: list.name,
-    onSelect: () => actions.dispatch({ type: 'task/moved', taskId: task.id, toListId: list.id }),
+    onSelect: () => actions.move(task.id, list.id),
   }))
   const heading: MenuEntry[] = targets.length === 0 ? [] : [{ kind: 'heading', key: 'move', label: 'Chuyển sang…' }]
   const entries: MenuEntry[] = [

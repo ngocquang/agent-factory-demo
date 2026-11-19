@@ -8,6 +8,7 @@ export type FocusTask = (request: FocusRequest, reveal?: boolean) => void
 type PendingFocus = {
   readonly request: FocusRequest
   readonly reveal: boolean
+  readonly from: Element | null
   readonly expires: number
 }
 
@@ -43,10 +44,14 @@ export function useTaskFocus(): FocusTask {
   useEffect(() => {
     const waiting = pending.current
     if (waiting === null) return
-    if (Date.now() > waiting.expires || run(waiting.request, waiting.reveal)) pending.current = null
+    const active = document.activeElement
+    const moved = active !== null && active !== document.body && active !== waiting.from
+    if (moved || Date.now() > waiting.expires || run(waiting.request, waiting.reveal)) pending.current = null
   })
 
   return (request, reveal = false) => {
-    pending.current = run(request, reveal) ? null : { request, reveal, expires: Date.now() + PENDING_MS }
+    pending.current = run(request, reveal)
+      ? null
+      : { request, reveal, from: document.activeElement, expires: Date.now() + PENDING_MS }
   }
 }

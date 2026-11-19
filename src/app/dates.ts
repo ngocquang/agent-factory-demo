@@ -17,6 +17,11 @@ function calendarDay(date: LocalDate): Date {
   return new Date(year, month - 1, day)
 }
 
+export function msUntilNextMidnight(now: Date): number {
+  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)
+  return midnight.getTime() - now.getTime()
+}
+
 export function todayHeading(today: LocalDate): string {
   return headingFormat.format(calendarDay(today))
 }

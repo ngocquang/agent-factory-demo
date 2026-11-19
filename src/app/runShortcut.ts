@@ -6,7 +6,7 @@ import type { ShortcutAction } from './shortcuts.ts'
 import type { TaskActions } from './taskActions.ts'
 import { findResultRow } from './taskDom.ts'
 import type { TaskScope } from './taskDom.ts'
-import { canShift, focusAfterDelete, nextFocus, nextPriority, toggleFocusRequest, visibleTaskIds } from './taskKeys.ts'
+import { canShift, nextFocus, nextPriority, toggleFocusRequest, visibleTaskIds } from './taskKeys.ts'
 import type { FocusTask } from './useTaskFocus.ts'
 
 export type ShortcutContext = {
@@ -69,13 +69,10 @@ export function runShortcut(action: ShortcutAction, scope: TaskScope, context: S
       if (found === null) return false
       actions.startEdit(found.task.id)
       return true
-    case 'deleteTask': {
+    case 'deleteTask':
       if (found === null) return false
-      const next = focusAfterDelete(visibleIds(), found.task.id)
-      if (next !== null) focusTask({ id: next, section: null })
       actions.remove(found.task.id)
       return true
-    }
     case 'cyclePriority':
       if (found === null) return false
       actions.dispatch({ type: 'task/prioritySet', taskId: found.task.id, priority: nextPriority(found.task.priority) })
@@ -95,6 +92,11 @@ export function runShortcut(action: ShortcutAction, scope: TaskScope, context: S
       const target = workspace.lists[action.position - 1]
       if (target === undefined) return false
       context.openList(target.id)
+      if (scope.row !== null && target.id !== context.list.id) {
+        const first = visibleTaskIds(target, filter, doneOpen)[0]
+        if (first === undefined) context.addInput.current?.focus()
+        else focusTask({ id: first, section: null })
+      }
       return true
     }
     case 'toggleHelp':

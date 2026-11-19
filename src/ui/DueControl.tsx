@@ -12,6 +12,7 @@ type DueControlProps = {
 
 export function DueControl({ due, today, onChange }: DueControlProps) {
   const inputRef = useRef<HTMLInputElement>(null)
+  const chipRef = useRef<HTMLButtonElement>(null)
   const label = due === null ? null : dueLabel(due, today)
 
   function openPicker() {
@@ -27,6 +28,7 @@ export function DueControl({ due, today, onChange }: DueControlProps) {
   return (
     <span className="due" data-tone={label === null ? 'none' : label.tone}>
       <button
+        ref={chipRef}
         type="button"
         className="chip"
         aria-label={label === null ? 'Đặt hạn chót' : `Hạn chót: ${label.text}. Đổi hạn chót`}
@@ -45,7 +47,15 @@ export function DueControl({ due, today, onChange }: DueControlProps) {
         onChange={(event) => onChange(parseLocalDate(event.target.value))}
       />
       {label !== null && (
-        <button type="button" className="chip-clear" aria-label="Bỏ hạn chót" onClick={() => onChange(null)}>
+        <button
+          type="button"
+          className="chip-clear"
+          aria-label="Bỏ hạn chót"
+          onClick={(event) => {
+            onChange(null)
+            if (document.activeElement === event.currentTarget) chipRef.current?.focus()
+          }}
+        >
           <CloseGlyph size={13} />
         </button>
       )}

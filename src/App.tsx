@@ -11,7 +11,9 @@ import type { Filter } from './app/page.ts'
 import { runShortcut } from './app/runShortcut.ts'
 import { useShortcuts } from './app/useShortcuts.ts'
 import type { TaskActions } from './app/taskActions.ts'
-import { revealFor } from './app/taskKeys.ts'
+import { focusAfterDelete, revealFor, visibleTaskIds } from './app/taskKeys.ts'
+import { findActiveTab, findTab } from './app/taskDom.ts'
+import { useFocusAfterRender } from './app/useFocusAfterRender.ts'
 import { useTaskFocus } from './app/useTaskFocus.ts'
 import { TOAST_MS } from './app/toast.ts'
 import type { ToastNote } from './app/toast.ts'
@@ -52,6 +54,7 @@ export default function App() {
   const addInputRef = useRef<HTMLInputElement>(null)
   const searchInputRef = useRef<HTMLInputElement>(null)
   const focusTask = useTaskFocus()
+  const focusAfterRender = useFocusAfterRender()
   const sheetRef = useRef<HTMLElement>(null)
   const light = usePointerLight(sheetRef)
   const playCue = useSound(workspace.soundOn)
@@ -59,6 +62,7 @@ export default function App() {
 
   const list = workspace.lists.find((candidate) => candidate.id === activeId) ?? workspace.lists[0]
   const editingTaskId = editingId !== null && findTask(workspace, editingId) !== null ? editingId : null
+  if (editingId !== null && editingTaskId === null) setEditingId(null)
   const searching = query.trim() !== ''
   const groups = searching ? searchTasks(workspace, query) : []
 
@@ -94,14 +98,30 @@ export default function App() {
     setToast({ id: toastCount.current, message: deleteMessage(plan), undo: plan.undo })
   }
 
-  function undo() {
+  function removeList(listId: ListId) {
+    remove({ kind: 'list', listId })
+    focusAfterRender(findActiveTab)
+  }
+
+  function undo(hadFocus: boolean) {
     if (toast === null) return
     dispatch(toast.undo)
     if (toast.undo.type === 'list/restored') {
+      const restoredId = toast.undo.list.id
       setDirection(-1)
-      selectList(toast.undo.list.id)
+      selectList(restoredId)
+      if (hadFocus) focusAfterRender(() => findTab(restoredId))
+    }
+    if (toast.undo.type === 'tasks/restored' && hadFocus) {
+      const first = toast.undo.entries[0]
+      if (first !== undefined) focusTask({ id: first.task.id, section: null })
     }
     setToast(null)
+  }
+
+  function focusBesideTask(taskId: TaskId) {
+    const next = focusAfterDelete(visibleTaskIds(list, filter, doneOpen), taskId)
+    if (next !== null) focusTask({ id: next, section: null })
   }
 
   function openResult(listId: ListId, taskId: TaskId) {
@@ -142,7 +162,14 @@ export default function App() {
       if (sealing) setStampFor(taskList.id)
     },
     tick: () => playCue('tick'),
-    remove: (taskId) => remove({ kind: 'task', taskId }),
+    remove: (taskId) => {
+      focusBesideTask(taskId)
+      remove({ kind: 'task', taskId })
+    },
+    move: (taskId, toListId) => {
+      focusBesideTask(taskId)
+      dispatch({ type: 'task/moved', taskId, toListId })
+    },
     startEdit: (taskId) => setEditingId(taskId),
     stopEdit: (returnFocus) => {
       if (returnFocus && editingId !== null) focusTask({ id: editingId, section: null })
@@ -193,7 +220,7 @@ export default function App() {
             onSelect={openList}
             onAdd={addList}
             onRename={(listId, name) => dispatch({ type: 'list/renamed', listId, name })}
-            onDelete={(listId) => remove({ kind: 'list', listId })}
+            onDelete={removeList}
           />
           <AddTaskForm listName={list.name} inputRef={addInputRef} onAdd={addTask} />
           <div className="pages">

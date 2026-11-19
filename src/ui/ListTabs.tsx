@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ListId, ListName, TaskList } from '../domain/types.ts'
 import { openTasks } from '../domain/workspace.ts'
+import { findTab } from '../app/taskDom.ts'
+import { useFocusAfterRender } from '../app/useFocusAfterRender.ts'
 import { DotsGlyph, PlusGlyph } from './icons.tsx'
 import { ListNameField } from './ListNameField.tsx'
 import { Menu } from './Menu.tsx'
@@ -20,6 +22,8 @@ export function ListTabs({ lists, activeId, onSelect, onAdd, onRename, onDelete 
   const [renamingId, setRenamingId] = useState<ListId | null>(null)
   const [adding, setAdding] = useState(false)
   const activeRef = useRef<HTMLLIElement>(null)
+  const newTabRef = useRef<HTMLButtonElement>(null)
+  const focusAfterRender = useFocusAfterRender()
 
   useEffect(() => {
     activeRef.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
@@ -45,17 +49,22 @@ export function ListTabs({ lists, activeId, onSelect, onAdd, onRename, onDelete 
                   label={`Đổi tên danh sách «${list.name}»`}
                   placeholder="Tên danh sách"
                   requireName={false}
-                  onSubmit={(name) => {
+                  onSubmit={(name, byKey) => {
                     onRename(list.id, name)
                     setRenamingId(null)
+                    if (byKey) focusAfterRender(() => findTab(list.id))
                   }}
-                  onCancel={() => setRenamingId(null)}
+                  onCancel={(byKey) => {
+                    setRenamingId(null)
+                    if (byKey) focusAfterRender(() => findTab(list.id))
+                  }}
                 />
               ) : (
                 <>
                   <button
                     type="button"
                     className="tab"
+                    data-tab-id={list.id}
                     aria-current={active ? 'page' : undefined}
                     onClick={() => onSelect(list.id)}
                     onDoubleClick={() => setRenamingId(list.id)}
@@ -93,10 +102,19 @@ export function ListTabs({ lists, activeId, onSelect, onAdd, onRename, onDelete 
                 setAdding(false)
                 onAdd(name)
               }}
-              onCancel={() => setAdding(false)}
+              onCancel={(byKey) => {
+                setAdding(false)
+                if (byKey) focusAfterRender(() => newTabRef.current)
+              }}
             />
           ) : (
-            <button type="button" className="tab tab-new" aria-label="Thêm danh sách" onClick={() => setAdding(true)}>
+            <button
+              ref={newTabRef}
+              type="button"
+              className="tab tab-new"
+              aria-label="Thêm danh sách"
+              onClick={() => setAdding(true)}
+            >
               <PlusGlyph />
               <span className="tab-new-label">Danh sách</span>
             </button>

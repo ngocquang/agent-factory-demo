@@ -66,8 +66,8 @@ function MenuEntryView({ entry, onDone }: { readonly entry: MenuEntry; readonly 
           tabIndex={-1}
           className="menu-item"
           onClick={() => {
-            entry.onSelect()
             onDone()
+            entry.onSelect()
           }}
         >
           {entry.label}
@@ -82,8 +82,8 @@ function MenuEntryView({ entry, onDone }: { readonly entry: MenuEntry; readonly 
           tabIndex={-1}
           className="menu-item"
           onClick={() => {
-            entry.onSelect()
             onDone()
+            entry.onSelect()
           }}
         >
           <span className="menu-mark">{entry.checked && <CheckGlyph />}</span>

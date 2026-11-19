@@ -37,6 +37,15 @@ export function scopeOf(target: EventTarget | null): TaskScope {
   }
 }
 
+export function findTab(id: string): HTMLElement | null {
+  const tabs = Array.from(document.querySelectorAll<HTMLElement>('[data-tab-id]'))
+  return tabs.find((tab) => tab.dataset.tabId === id) ?? null
+}
+
+export function findActiveTab(): HTMLElement | null {
+  return document.querySelector<HTMLElement>('[data-tab-id][aria-current="page"]')
+}
+
 export function isMenuOpen(): boolean {
   return document.querySelector('[role="menu"]') !== null
 }

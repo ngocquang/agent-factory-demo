@@ -8,8 +8,8 @@ type ListNameFieldProps = {
   readonly label: string
   readonly placeholder: string
   readonly requireName: boolean
-  readonly onSubmit: (name: ListName) => void
-  readonly onCancel: () => void
+  readonly onSubmit: (name: ListName, byKey: boolean) => void
+  readonly onCancel: (byKey: boolean) => void
 }
 
 export function ListNameField({ initial, label, placeholder, requireName, onSubmit, onCancel }: ListNameFieldProps) {
@@ -30,8 +30,9 @@ export function ListNameField({ initial, label, placeholder, requireName, onSubm
       return
     }
     settled.current = true
-    if (name === null) onCancel()
-    else onSubmit(name)
+    const byKey = intent !== 'blur'
+    if (name === null) onCancel(byKey)
+    else onSubmit(name, byKey)
   }
 
   return (
