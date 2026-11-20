@@ -8,7 +8,7 @@ A person searches tasks in every list from the field at the top of the sheet. Th
 - `search-groups` groups the results by list and shows a count.
 - `search-open-result` opens the list of a result and highlights the task.
 - `search-empty` shows a no-match message for a query with no result.
-- `search-clear` removes the query and shows the list page again.
+- `search-clear` removes the query and shows the list page again, with the button or with Escape.
 - `search-shortcut` moves the focus to the search field with `/`.
 
 ## How to get to it (user POV)
@@ -22,16 +22,20 @@ Preconditions:
 
 - Baseline state, then create the list `Nhà cửa` as in [lists.md](./lists.md) and add `Tưới cây` to it.
 
-- **Match without diacritics.** Run `AB find role searchbox fill 'tuoi' --name 'Tìm việc trong mọi danh sách'`, `AB wait 400`, and `AB snapshot -c -s 'article'`. The region `Kết quả tìm kiếm` has the status `1 việc khớp trong 1 danh sách`, a group region `Nhà cửa 1`, and a `button` `Tưới cây`. Status: `observed`.
-- **No match.** Run `AB find role searchbox fill 'volcano' --name 'Tìm việc trong mọi danh sách'`, `AB wait 400`, and `AB snapshot -c -s 'article'`. The status reads `Không tìm thấy việc nào khớp «volcano».` Status: `observed`.
-- **Clear.** Run `AB find role button click --name 'Xoá chữ đang tìm'`. The searchbox is empty, and the region `Việc trong «<active list>»` returns. Status: `unproven` (the click was `observed`).
-- **Open a result.** Search `tuoi` from the list «Việc của tôi». Run `AB find role button click --name 'Tưới cây'`. The page `Việc trong «Nhà cửa»` opens with `Tưới cây` highlighted, and the search text is empty. Status: `unproven`.
-- **Shortcut entry.** Run `AB find role heading click --name 'Sổ Mực'`, `AB press /`, and `AB eval 'document.activeElement.getAttribute("aria-label")'`. The output is `"Tìm việc trong mọi danh sách"`, and the field holds no slash. Status: `unproven`.
+- **Match without diacritics.** Run `AB find role searchbox fill 'tuoi' --name 'Tìm việc trong mọi danh sách'`, `AB wait 400`, and `AB snapshot -c -s 'article'`. The region `Kết quả tìm kiếm` has the status `1 việc khớp trong 1 danh sách`, a group region `Nhà cửa 1`, and a `button` `Tưới cây`. The query `TƯỚI` gives the same result. Status: `proven` (run 20261120-1015).
+- **Group by list.** Add `Tưới hoa` to «Việc của tôi» and search `tuoi`. The status is `2 việc khớp trong 2 danh sách`, with the groups `Việc của tôi 1` and `Nhà cửa 1`. Status: `proven` (run 20261120-1015).
+- **No match.** Run `AB find role searchbox fill 'volcano' --name 'Tìm việc trong mọi danh sách'` and `AB wait --text 'Không tìm thấy'`. The status reads `Không tìm thấy việc nào khớp «volcano».` The hint `Bạn thử gõ ngắn hơn. Không cần gõ dấu vẫn tìm được.` shows too. Status: `proven` (run 20261120-1015).
+- **Clear.** Run `AB find role button click --name 'Xoá chữ đang tìm'`. `AB get value '[type=search]'` is empty, the region `Việc trong «<active list>»` returns, and the searchbox keeps the focus. Status: `proven` (run 20261120-1015).
+- **Clear with Escape.** With a query in the field, run `AB press Escape`. The field is empty, and the list page returns. A second `AB press Escape` moves the focus out of the field. Status: `proven` (run 20261120-1015).
+- **Open a result.** Search `tuoi` from the list «Việc của tôi». Run `AB find role button click --name 'Tưới cây'`. The page `Việc trong «Nhà cửa»` opens, and the search text is empty. The row has the focus. `AB eval 'document.activeElement.className'` shows `task-item is-found` right after the click. Status: `proven` (run 20261120-1015).
+- **Open a done result.** Complete `Tưới cây` and choose the filter `Đang làm`. Search `tuoi`. The result button is `Tưới cây , đã xong`. Click it with `--name 'Tưới cây'`. The filter `Tất cả` is checked again, and the done group `Đã xong 1` is open. Status: `proven` (run 20261120-1015).
+- **Shortcut entry.** Run `AB find role heading click --name 'Sổ Mực'`, `AB press /`, and `AB eval 'document.activeElement.getAttribute("aria-label")'`. The output is `"Tìm việc trong mọi danh sách"`, and the field holds no slash. Status: `proven` (run 20261120-1015).
 - **Proof.** Run `AB snapshot -c > <dir>/<n>-search.aria.txt` and `AB screenshot <dir>/<n>-search.png` while the results show.
 
 ## Gotchas
 
-- The results update as you type. The observed runs waited 400 ms. The count status is visually hidden, and `wait --text` on it is untested. The no-match text is visible, so `wait --text 'Không tìm thấy'` can work.
+- The results update as you type. Wait 400 ms before the snapshot. The count status is visually hidden. Read it with `get text '[role=status]'`. The no-match text is visible, so `wait --text 'Không tìm thấy'` works.
 - `--name 'Tưới cây'` also matches the task checkbox when the list page shows. Keep the role `button` and run it only while the results show.
+- The highlight `is-found` goes away when its animation ends. Read it at once after the click, or check the focus instead.
 - A list switch clears the search text. A new task also clears it.
 - Search finds done tasks too. A done result opens with the done group unfolded.

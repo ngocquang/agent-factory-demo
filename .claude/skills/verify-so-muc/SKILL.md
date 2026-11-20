@@ -15,7 +15,7 @@ Other surfaces, not driven by this skill:
 ## Rules for this repo
 
 - The user forbids unrequested e2e runs. Drive the browser only when the user asks for a verification or a proof.
-- `<root>` is the absolute path of the checkout. The main checkout is `/Users/asp/server_quang/tutorial-verification`. A worktree is `/Users/asp/server_quang/tutorial-verification/.worktrees/<branch>`.
+- `<root>` is the absolute path of the checkout. Read it with `git rev-parse --show-toplevel`. A worktree is `<main checkout>/.worktrees/<branch>`.
 - Write absolute paths in every command. Do not write `cd X && cmd`. Use `pnpm -C <root>`.
 - Run every `agent-browser` command outside the Claude Code sandbox. Inside it, the daemon stops at startup with `Daemon process exited during startup with no error output`. In Claude Code, send each `agent-browser` command through Bash with `dangerouslyDisableSandbox: true`. The dev server, `curl`, `mkdir`, and `ls` run inside the sandbox.
 - Use your own named browser session. Do not use the default session. Do not use `--restore`.
@@ -23,25 +23,26 @@ Other surfaces, not driven by this skill:
 
 ## Launch
 
-1. Pick a port. The default is `5199`. Each port is a separate origin, so each port has its own `localStorage`. If a second run needs its own instance, use `5198`, `5197`, and so on.
-2. Start the dev server as a harness background task. Do not use `nohup`, `&`, or a pidfile.
+1. If `<root>/node_modules` does not exist (a new worktree), run `pnpm -C <root> install --frozen-lockfile` first. Run it outside the sandbox. Inside it, pnpm fails with `ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK`.
+2. Pick a port. The default is `5199`. Each port is a separate origin, so each port has its own `localStorage`. If a second run needs its own instance, use `5198`, `5197`, and so on.
+3. Start the dev server as a harness background task. Do not use `nohup`, `&`, or a pidfile.
 
    ```bash
    pnpm -C <root> dev --port 5199 --strictPort --host 127.0.0.1
    ```
 
    In the Claude Code REPL, start it with `const server = await $\`pnpm -C ${root} dev --port 5199 --strictPort --host 127.0.0.1\`.timeout(4000)` and keep `server.running.taskId` and `server.running.outputPath`.
-3. Wait for the ready line `➜  Local:   http://127.0.0.1:5199/` in the task output file. If the output says that the port is already in use, another instance owns that port. Do not drive it. Pick another port.
-4. Get the session name. The name is stable for the worktree, so only one run per worktree can drive the app at a time.
+4. Wait for the ready line `➜  Local:   http://127.0.0.1:5199/` in the task output file. If the output says that the port is already in use, another instance owns that port. Do not drive it. Pick another port.
+5. Get the session name. The name is stable for the worktree, so only one run per worktree can drive the app at a time.
 
    ```bash
    agent-browser session id --scope worktree --prefix verify-so-muc
    ```
 
-   The main checkout prints `verify-so-muc-4ac669da61eb`. This document writes it as `<S>`. This command runs inside the sandbox.
+   The name depends on the checkout path. Run the command in `<root>` and do not copy a name from an earlier run. This document writes it as `<S>`. This command runs inside the sandbox.
 
    Run `agent-browser session list` before you open the app. If `<S>` is in the list, another run in this worktree owns the session. Do not drive it, and do not close it. Wait for that run to end, or work in another worktree.
-5. Open the app and wait for the first list.
+6. Open the app and wait for the first list.
 
    ```bash
    agent-browser --session <S> open http://127.0.0.1:5199/
@@ -50,7 +51,7 @@ Other surfaces, not driven by this skill:
 
    A new session starts with empty storage. The page shows one list «Việc của tôi», no tasks, and the text `Viết việc đầu tiên của bạn lên dòng kẻ phía trên nhé.` Chrome can print a warning that it is behind the stable release. The warning does not block the run.
 
-To get the first-run state again, close the session and open it again (Cleanup step 1, then Launch step 5). Do not clear or write storage to reset state.
+To get the first-run state again, close the session and open it again (Cleanup step 1, then Launch step 6). Do not clear or write storage to reset state.
 
 ## Doctor
 
@@ -91,6 +92,8 @@ Conventions:
 - `--name` matches a substring: `--name 'Nhà cửa'` clicked the tab `Nhà cửa , 1 việc đang làm`. When one name was an exact match, agent-browser took it: `--name 'Thêm'` clicked the add button, not `Thêm danh sách`. Nobody has tested two substring matches without an exact match. Take a snapshot after each action to confirm the target.
 - Do not use `--exact` with `find role`. `find role button click --name 'Nhà cửa' --exact` failed in the observed run. Use a substring name. `--exact` works with `find text`.
 - Use `@eN` refs from `snapshot -i` only until the page changes. Take a new snapshot after each change.
+- `snapshot -c` can leave out the text of a live region, such as the empty-title hint. Read such text with `get text '<selector>'`.
+- `eval` runs in the page scope, and a top-level `const` stays declared. Wrap multi-statement code in `(() => { ... })()`, or the next `eval` fails with `Identifier ... has already been declared`.
 - Send a timed sequence as one `batch --bail` call, for example a delete and its undo inside the 5-second toast.
 - Shortcuts do nothing while a text field has focus. After `fill`, the focus stays in the field. To move the focus to the page body, run `agent-browser --session <S> find role heading click --name 'Sổ Mực'`.
 - Build state through the UI. Read storage as evidence. Do not write storage to seed data.
@@ -124,11 +127,11 @@ Stable handles, seen live on 2026-11-20:
 | Open tasks | `list` | `Việc đang làm` |
 | Task checkbox | `checkbox` | `<title>` |
 | Priority | `button` | `Ưu tiên: Không`, `Thấp`, `Vừa`, or `Cao`; items are `menuitemradio` |
-| Due date | `button` | `Đặt hạn chót`, or `Hạn chót: <label>. Đổi hạn chót`; clear is `Bỏ hạn chót` |
+| Due date | `button` | `Đặt hạn chót`, or `Hạn chót: <label>. Đổi hạn chót`; `<label>` is `Hôm nay`, `Ngày mai`, `Quá hạn N ngày`, or a short date; clear is `Bỏ hạn chót` |
 | Task menu | `button` | `Tuỳ chọn cho việc «<title>»` |
 | Task menu items | `menuitem` | `Sửa`, one item per other list, `Xoá` |
 | Title editor | `textbox` | `Sửa tên việc` |
-| Done group | `region` | `Đã xong <n>`, toggle `button` `Đã xong <n>` |
+| Done group | `region` | `Đã xong <n>`, toggle `button` `Đã xong <n>` (no toggle in the filter `Đã xong`) |
 | Filter | `radio` | `Tất cả`, `Đang làm`, `Đã xong` |
 | Clear done | `button` | `Xoá mục đã xong` |
 | Undo toast | `button` | `Hoàn tác` |
@@ -177,7 +180,7 @@ Proof standards:
 
 This skill ships no scripts. agent-browser is the harness, and every command above is complete.
 
-A reference proof is in `<root>/verify-artifacts/add-task/20261120-0616/` on the machine that wrote this skill. Its `log.md` shows the format: each command, the expected result, and the output.
+Reference proofs are committed in `<root>/verify-artifacts/`: `add-task/20261120-0616/`, and one folder per feature under `<feature-id>/20261120-1015/`. Each `log.md` shows the format: each command, the expected result, and the output.
 
 ## Maintenance
 
