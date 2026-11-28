@@ -99,7 +99,7 @@ A dispatch and its save effect are one step. If the reducer returns the same obj
 - Title rename, priority, due date, list rename, and the sound toggle. They do not change the ids.
 - The 460 ms ink strike before a completion, the focus code, search, and filters.
 - A failed `setItem` (the save banner) and corrupt text from outside the app.
-- Whether two tabs agree again after concurrent writes. This check finds the stale echo only through its effect on undo.
+- Whether two tabs agree again after concurrent writes. This check finds the stale echo only through its effect on undo. The `tab-sync` skill checks the sync between tabs.
 - P2 does not check storage-event steps. A stale echo that brings back a deleted task (step 4 of the baseline) is not a violation by itself.
 - The UI itself. Use the `verify-so-muc` skill for that, only when the user asks.
 
