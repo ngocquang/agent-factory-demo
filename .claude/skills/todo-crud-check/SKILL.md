@@ -1,9 +1,10 @@
 ---
-name: verify-todo-crud
+name: todo-crud-check
 description: Check the task and list CRUD of Sổ Mực (add, complete, reopen, reorder, move, delete, clear done, undo, and the sync between two tabs) against two properties with a bounded exhaustive search over the real reducer. Use it when a change touches src/domain/workspace.ts, src/domain/parse.ts, src/domain/storage.ts, src/app/useWorkspace.ts, or the delete, undo, and toast code in src/App.tsx, or when you must know if a change can lose or duplicate a task.
+disable-model-invocation: true
 ---
 
-# verify-todo-crud
+# todo-crud-check
 
 The check runs the real `workspaceReducer`, `planDelete`, and `decodeWorkspace` from `src/domain/`. It tries every order of user actions, undo clicks, toast timeouts, saves, and storage events between two tabs, up to a bound. It is not a hand model of the reducer. Only the driver, which copies the save effect, the storage listener, and the toast logic, is a model.
 
