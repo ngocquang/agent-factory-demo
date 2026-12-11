@@ -1,12 +1,12 @@
-# Sổ Mực verification map
+# MyWorks verification map
 
-This directory is the maintained source for verifying the user-facing behavior of Sổ Mực. Read this index before you drive the app. Then use the matching feature file as the recipe.
+This directory is the maintained source for verifying the user-facing behavior of MyWorks. Read this index before you drive the app. Then use the matching feature file as the recipe.
 
 ## Baseline preconditions
 
-- Sổ Mực runs at `http://127.0.0.1:5199/`, started by you as in the Launch section of [../SKILL.md](../SKILL.md).
+- MyWorks runs at `http://127.0.0.1:5199/`, started by you as in the Launch section of [../SKILL.md](../SKILL.md).
 - Your agent-browser session `<S>` is new, so storage is empty: one list «Việc của tôi» and no tasks.
-- Doctor passes: the title is `Sổ Mực`, `get url` is the expected URL, and the session is yours.
+- Doctor passes: the title is `MyWorks`, `get url` is the expected URL, and the session is yours.
 - Never drive an instance that this verification run did not start.
 
 ## Driving conventions
@@ -30,7 +30,7 @@ Each recipe step has one tag. Report a step as verified only when it is `proven`
 ## Proof and skip reporting
 
 - Capture the user action and the resulting state, not only the final screen.
-- UI proof is an ARIA snapshot (`snapshot -c`) and a screenshot in which the `Sổ Mực` heading is visible.
+- UI proof is an ARIA snapshot (`snapshot -c`) and a screenshot in which the `MyWorks` heading is visible.
 - Mutation proof includes a second view of the stored value: `AB storage local so-muc.workspace`, a reload, or a second tab.
 - Record the feature ID and the entry point with every artifact.
 - If a path is unreachable, report the command that you tried and the precondition that failed.

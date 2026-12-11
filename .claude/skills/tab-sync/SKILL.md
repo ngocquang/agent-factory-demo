@@ -1,12 +1,12 @@
 ---
 name: tab-sync
-description: Check the sync of the Sổ Mực workspace between two open tabs (the save effect and the storage listener in src/app/useWorkspace.ts) with a TLA+ model and TLC. Use it when a change touches useWorkspace.ts, the workspace/replaced case of workspaceReducer, decodeWorkspace, the strike timer in src/ui/OpenTaskItem.tsx, or how a click saves, or when you must know if a second tab can undo or lose a change.
+description: Check the sync of the MyWorks workspace between two open tabs (the save effect and the storage listener in src/app/useWorkspace.ts) with a TLA+ model and TLC. Use it when a change touches useWorkspace.ts, the workspace/replaced case of workspaceReducer, decodeWorkspace, the strike timer in src/ui/OpenTaskItem.tsx, or how a click saves, or when you must know if a second tab can undo or lose a change.
 disable-model-invocation: true
 ---
 
 # tab-sync
 
-Sổ Mực saves the whole workspace to `localStorage` after each render, and every other tab replaces its workspace from the `storage` event. The check is a TLA+ model of that protocol: `verification/tab-sync/TabSync.tla`. TLC tries every order of clicks, timer changes, event deliveries, event handling, and renders, up to the bounds below.
+MyWorks saves the whole workspace to `localStorage` after each render, and every other tab replaces its workspace from the `storage` event. The check is a TLA+ model of that protocol: `verification/tab-sync/TabSync.tla`. TLC tries every order of clicks, timer changes, event deliveries, event handling, and renders, up to the bounds below.
 
 The model is a hand model, not the real code. Each action in it points to one place in the code (see "What the model copies from the code"). If that code changes, the model does not change by itself. Update it in the same change.
 

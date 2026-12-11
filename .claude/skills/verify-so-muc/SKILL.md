@@ -1,11 +1,11 @@
 ---
 name: verify-so-muc
-description: Drive Sổ Mực, the Vite + React todo web app in this repo, in a real Chrome through agent-browser, and capture proof (ARIA snapshots, screenshots, localStorage). Use it when you must show that a UI change works in the running app, not only in unit tests. It covers tasks, the done group, lists, search, undo, and persistence.
+description: Drive MyWorks, the Vite + React todo web app in this repo, in a real Chrome through agent-browser, and capture proof (ARIA snapshots, screenshots, localStorage). Use it when you must show that a UI change works in the running app, not only in unit tests. It covers tasks, the done group, lists, search, undo, and persistence.
 ---
 
 # verify-so-muc
 
-Sổ Mực is one static web page. The user surface is the browser UI only. There is no server, no API, and no CLI. All data lives in the `localStorage` and `sessionStorage` of the page origin.
+MyWorks is one static web page. The user surface is the browser UI only. There is no server, no API, and no CLI. All data lives in the `localStorage` and `sessionStorage` of the page origin.
 
 Other surfaces, not driven by this skill:
 
@@ -57,10 +57,10 @@ To get the first-run state again, close the session and open it again (Cleanup s
 
 Run these read-only checks first, and again when something looks wrong.
 
-1. The server answers and serves Sổ Mực:
+1. The server answers and serves MyWorks:
 
    ```bash
-   curl -s http://127.0.0.1:5199/ | grep -o '<title>Sổ Mực</title>'
+   curl -s http://127.0.0.1:5199/ | grep -o '<title>MyWorks</title>'
    ```
 
    No output means that nothing serves the page on that port.
@@ -73,7 +73,7 @@ Run these read-only checks first, and again when something looks wrong.
    agent-browser --session <S> get title
    ```
 
-   Expect `<S>` in the list, `http://127.0.0.1:5199/`, and `Sổ Mực`.
+   Expect `<S>` in the list, `http://127.0.0.1:5199/`, and `MyWorks`.
 4. The workspace parses:
 
    ```bash
@@ -95,7 +95,7 @@ Conventions:
 - `snapshot -c` can leave out the text of a live region, such as the empty-title hint. Read such text with `get text '<selector>'`.
 - `eval` runs in the page scope, and a top-level `const` stays declared. Wrap multi-statement code in `(() => { ... })()`, or the next `eval` fails with `Identifier ... has already been declared`.
 - Send a timed sequence as one `batch --bail` call, for example a delete and its undo inside the 5-second toast.
-- Shortcuts do nothing while a text field has focus. After `fill`, the focus stays in the field. To move the focus to the page body, run `agent-browser --session <S> find role heading click --name 'Sổ Mực'`.
+- Shortcuts do nothing while a text field has focus. After `fill`, the focus stays in the field. To move the focus to the page body, run `agent-browser --session <S> find role heading click --name 'MyWorks'`.
 - Build state through the UI. Read storage as evidence. Do not write storage to seed data.
 
 Storage keys:
@@ -110,7 +110,7 @@ Stable handles, seen live on 2026-11-20:
 
 | Control | Role | Accessible name |
 | --- | --- | --- |
-| Sheet | `article` | `Sổ Mực` |
+| Sheet | `article` | `MyWorks` |
 | Search field | `searchbox` | `Tìm việc trong mọi danh sách` |
 | Clear search | `button` | `Xoá chữ đang tìm` |
 | Sound toggle | `button` | `Âm thanh` (read `aria-pressed` with `get attr`) |

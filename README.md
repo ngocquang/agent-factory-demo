@@ -1,6 +1,6 @@
-# Sổ Mực
+# MyWorks
 
-**Sổ Mực** (package `so-muc`) là ứng dụng todo list một trang chạy ngay trên trình duyệt. Dữ liệu lưu trong `localStorage`, không cần backend. Giao diện đẹp với nhiều animation, như nét mực gạch tên việc đã xong và confetti khi hoàn thành hết việc của một danh sách.
+**MyWorks** (package `so-muc`) là ứng dụng todo list một trang chạy ngay trên trình duyệt. Dữ liệu lưu trong `localStorage`, không cần backend. Giao diện đẹp với nhiều animation, như nét mực gạch tên việc đã xong và confetti khi hoàn thành hết việc của một danh sách.
 
 ## Tính năng chính
 

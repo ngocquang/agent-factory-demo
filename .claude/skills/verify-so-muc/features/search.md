@@ -29,7 +29,7 @@ Preconditions:
 - **Clear with Escape.** With a query in the field, run `AB press Escape`. The field is empty, and the list page returns. A second `AB press Escape` moves the focus out of the field. Status: `proven` (run 20261120-1015).
 - **Open a result.** Search `tuoi` from the list «Việc của tôi». Run `AB find role button click --name 'Tưới cây'`. The page `Việc trong «Nhà cửa»` opens, and the search text is empty. The row has the focus. `AB eval 'document.activeElement.className'` shows `task-item is-found` right after the click. Status: `proven` (run 20261120-1015).
 - **Open a done result.** Complete `Tưới cây` and choose the filter `Đang làm`. Search `tuoi`. The result button is `Tưới cây , đã xong`. Click it with `--name 'Tưới cây'`. The filter `Tất cả` is checked again, and the done group `Đã xong 1` is open. Status: `proven` (run 20261120-1015).
-- **Shortcut entry.** Run `AB find role heading click --name 'Sổ Mực'`, `AB press /`, and `AB eval 'document.activeElement.getAttribute("aria-label")'`. The output is `"Tìm việc trong mọi danh sách"`, and the field holds no slash. Status: `proven` (run 20261120-1015).
+- **Shortcut entry.** Run `AB find role heading click --name 'MyWorks'`, `AB press /`, and `AB eval 'document.activeElement.getAttribute("aria-label")'`. The output is `"Tìm việc trong mọi danh sách"`, and the field holds no slash. Status: `proven` (run 20261120-1015).
 - **Proof.** Run `AB snapshot -c > <dir>/<n>-search.aria.txt` and `AB screenshot <dir>/<n>-search.png` while the results show.
 
 ## Gotchas

@@ -1,6 +1,6 @@
 ---
 name: todo-crud-check
-description: Check the task and list CRUD of Sổ Mực (add, complete, reopen, reorder, move, delete, clear done, undo, and the sync between two tabs) against two properties with a bounded exhaustive search over the real reducer. Use it when a change touches src/domain/workspace.ts, src/domain/parse.ts, src/domain/storage.ts, src/app/useWorkspace.ts, or the delete, undo, and toast code in src/App.tsx, or when you must know if a change can lose or duplicate a task.
+description: Check the task and list CRUD of MyWorks (add, complete, reopen, reorder, move, delete, clear done, undo, and the sync between two tabs) against two properties with a bounded exhaustive search over the real reducer. Use it when a change touches src/domain/workspace.ts, src/domain/parse.ts, src/domain/storage.ts, src/app/useWorkspace.ts, or the delete, undo, and toast code in src/App.tsx, or when you must know if a change can lose or duplicate a task.
 disable-model-invocation: true
 ---
 
