@@ -1,5 +1,7 @@
 # MyWorks
 
+A demo app built by Agent Factory.
+
 **MyWorks** (gói `so-muc`) là ứng dụng danh sách việc cần làm một trang, chạy trong trình duyệt. Dữ liệu được lưu trong `localStorage` nên không cần backend. Giao diện được chăm chút và có hiệu ứng: một nét mực gạch ngang các việc đã xong, và pháo giấy rơi xuống khi mọi việc trong một danh sách đều hoàn thành.
 
 ## Tính năng
