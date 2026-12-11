@@ -20,8 +20,8 @@ export function SearchField({ query, inputRef, onChange }: SearchFieldProps) {
         className="search-input"
         value={query}
         maxLength={TASK_TITLE_MAX}
-        placeholder="Search all lists…"
-        aria-label="Search tasks in all lists"
+        placeholder="Tìm trong mọi danh sách…"
+        aria-label="Tìm việc trong mọi danh sách"
         aria-keyshortcuts="/"
         autoComplete="off"
         spellCheck={false}
@@ -46,7 +46,7 @@ export function SearchField({ query, inputRef, onChange }: SearchFieldProps) {
         <button
           type="button"
           className="search-clear"
-          aria-label="Clear search"
+          aria-label="Xóa tìm kiếm"
           onClick={() => {
             onChange('')
             inputRef.current?.focus()

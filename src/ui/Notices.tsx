@@ -4,8 +4,8 @@ export function SaveBanner() {
   return (
     <div className="save-banner" role="alert">
       <p>
-        Your browser won&apos;t let MyWorks save data. Your changes stay while this page is open, but will be lost when you close or reload
-        the page. Turn off private browsing or free up browser storage.
+        Trình duyệt không cho MyWorks lưu dữ liệu. Thay đổi của bạn vẫn còn khi trang này đang mở, nhưng sẽ mất khi bạn đóng hoặc tải lại
+        trang. Hãy tắt chế độ duyệt riêng tư hoặc giải phóng dung lượng lưu trữ của trình duyệt.
       </p>
     </div>
   )
@@ -13,12 +13,12 @@ export function SaveBanner() {
 
 export function CorruptNote({ onClose }: { readonly onClose: () => void }) {
   return (
-    <aside className="corrupt-note" aria-label="Data notice">
+    <aside className="corrupt-note" aria-label="Thông báo dữ liệu">
       <p>
-        MyWorks could not read the saved data, so it opened an empty notebook. The old data is still kept separately in your browser.
+        MyWorks không đọc được dữ liệu đã lưu nên đã mở một sổ trống. Dữ liệu cũ vẫn được giữ riêng trong trình duyệt của bạn.
       </p>
       <button type="button" className="corrupt-note-close" onClick={onClose}>
-        Got it
+        Đã hiểu
       </button>
     </aside>
   )

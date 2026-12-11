@@ -36,7 +36,7 @@ export function DoneGroup({
   const offset = entering ? openTasks(list).length : 0
   const label = (
     <>
-      <span>Done</span>
+      <span>Đã xong</span>
       <span className="done-count">{tasks.length}</span>
     </>
   )

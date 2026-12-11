@@ -21,7 +21,7 @@ export function OpenTasks({ list, lists, today, editingId, entering, actions }: 
       as="ul"
       axis="y"
       className="task-list"
-      aria-label="Open tasks"
+      aria-label="Việc chưa xong"
       values={tasks.map((task) => task.id)}
       onReorder={(openIds) => actions.dispatch({ type: 'tasks/reordered', listId: list.id, openIds })}
     >

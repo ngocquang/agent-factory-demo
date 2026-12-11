@@ -34,7 +34,7 @@ export function TitleEditor({ title, onSave, onCancel }: TitleEditorProps) {
       defaultValue={title}
       maxLength={TASK_TITLE_MAX}
       rows={1}
-      aria-label="Edit task title"
+      aria-label="Sửa tiêu đề việc"
       onKeyDown={(event) => {
         if (event.nativeEvent.isComposing) return
         if (event.key === 'Enter') {

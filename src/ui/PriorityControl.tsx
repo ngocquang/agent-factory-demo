@@ -13,7 +13,7 @@ export function PriorityControl({ priority, onChange }: PriorityControlProps) {
   return (
     <span className="priority" data-level={priority}>
       <Menu
-        label={`Priority: ${PRIORITY_LABELS[priority]}`}
+        label={`Mức ưu tiên: ${PRIORITY_LABELS[priority]}`}
         triggerClassName="chip"
         align="start"
         trigger={
