@@ -42,7 +42,6 @@ File này nói cho người review, người hay agent, biết cần kiểm tra 
 - Thay đổi logic trong `src/domain/` hoặc `src/app/` cần một unit test sẽ thất bại nếu không có thay đổi đó.
 - Test khẳng định hành vi mà người dùng thấy được, không phải các lời gọi nội bộ.
 - `pnpm test`, `pnpm lint` và `pnpm build` đều đạt.
-- Thay đổi về đồng bộ tab hoặc CRUD của việc phải chạy `pnpm verify:tab-sync` hoặc `pnpm verify:crud`.
 
 ## Văn bản và tài liệu
 

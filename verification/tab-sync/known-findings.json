@@ -1,8 +1,0 @@
-[
-  "render-between-events: NoStaleEcho",
-  "render-between-events: NoLostChange",
-  "render-between-events: Converge",
-  "shared-read: NoStaleEcho",
-  "shared-read: NoLostChange",
-  "shared-read: Converge"
-]
