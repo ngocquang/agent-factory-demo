@@ -34,19 +34,19 @@ export const SHORTCUTS: readonly Shortcut[] = [
   {
     id: 'add',
     chords: [['N']],
-    label: 'Viết một việc mới',
+    label: 'Write a new task',
     bindings: [{ key: 'n', alt: false, action: { type: 'focusAdd' } }],
   },
   {
     id: 'search',
     chords: [['/']],
-    label: 'Tìm việc trong mọi danh sách',
+    label: 'Search tasks in every list',
     bindings: [{ key: '/', alt: false, action: { type: 'focusSearch' } }],
   },
   {
     id: 'move',
     chords: [['↑'], ['↓']],
-    label: 'Chuyển giữa các việc',
+    label: 'Move between tasks',
     bindings: [
       { key: 'ArrowUp', alt: false, action: { type: 'moveFocus', delta: -1 } },
       { key: 'ArrowDown', alt: false, action: { type: 'moveFocus', delta: 1 } },
@@ -55,19 +55,19 @@ export const SHORTCUTS: readonly Shortcut[] = [
   {
     id: 'toggle',
     chords: [['Space']],
-    label: 'Đánh dấu xong, hoặc mở lại, việc bạn đang chọn',
+    label: 'Mark the selected task done, or reopen it',
     bindings: [{ key: ' ', alt: false, action: { type: 'toggleTask' } }],
   },
   {
     id: 'edit',
     chords: [['E']],
-    label: 'Sửa tên việc bạn đang chọn',
+    label: 'Edit the selected task’s title',
     bindings: [{ key: 'e', alt: false, action: { type: 'editTask' } }],
   },
   {
     id: 'delete',
     chords: [['Delete'], ['Backspace']],
-    label: 'Xoá việc bạn đang chọn. Bạn có 5 giây để hoàn tác',
+    label: 'Delete the selected task. You have 5 seconds to undo',
     bindings: [
       { key: 'Delete', alt: false, action: { type: 'deleteTask' } },
       { key: 'Backspace', alt: false, action: { type: 'deleteTask' } },
@@ -76,7 +76,7 @@ export const SHORTCUTS: readonly Shortcut[] = [
   {
     id: 'priority',
     chords: [['P']],
-    label: 'Đổi mức ưu tiên: không, thấp, vừa, cao',
+    label: 'Change priority: none, low, medium, high',
     bindings: [{ key: 'p', alt: false, action: { type: 'cyclePriority' } }],
   },
   {
@@ -85,7 +85,7 @@ export const SHORTCUTS: readonly Shortcut[] = [
       ['Alt', '↑'],
       ['Alt', '↓'],
     ],
-    label: 'Dời việc đang làm lên hoặc xuống một bước',
+    label: 'Move an open task up or down one step',
     bindings: [
       { key: 'ArrowUp', alt: true, action: { type: 'shiftTask', delta: -1 } },
       { key: 'ArrowDown', alt: true, action: { type: 'shiftTask', delta: 1 } },
@@ -93,20 +93,20 @@ export const SHORTCUTS: readonly Shortcut[] = [
   },
   {
     id: 'lists',
-    chords: [['1 đến 9']],
-    label: 'Mở danh sách theo thứ tự của nó',
+    chords: [['1 to 9']],
+    label: 'Open the list at that position',
     bindings: listBindings,
   },
   {
     id: 'help',
     chords: [['?']],
-    label: 'Mở hoặc đóng bảng phím tắt này',
+    label: 'Open or close this shortcuts sheet',
     bindings: [{ key: '?', alt: false, action: { type: 'toggleHelp' } }],
   },
   {
     id: 'dismiss',
     chords: [['Esc']],
-    label: 'Đóng bảng này, menu, ô sửa hoặc ô tìm',
+    label: 'Close this sheet, a menu, the edit box or search',
     bindings: [{ key: 'Escape', alt: false, action: { type: 'dismiss' } }],
   },
 ]

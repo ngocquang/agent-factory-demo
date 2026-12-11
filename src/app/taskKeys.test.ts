@@ -49,12 +49,12 @@ describe('visibleTaskIds', () => {
     expect(visibleTaskIds(list, 'all', true)).toEqual(['t0', 't2', 't3', 't1'])
   })
 
-  it('leaves out the done tasks under "Đang làm" and when the done group is closed', () => {
+  it('leaves out the done tasks under "Open" and when the done group is closed', () => {
     expect(visibleTaskIds(list, 'open', true)).toEqual(['t0', 't2'])
     expect(visibleTaskIds(list, 'all', false)).toEqual(['t0', 't2'])
   })
 
-  it('lists only the done tasks under "Đã xong", even when the done group is closed', () => {
+  it('lists only the done tasks under "Done", even when the done group is closed', () => {
     expect(visibleTaskIds(list, 'done', false)).toEqual(['t3', 't1'])
   })
 })
@@ -131,12 +131,12 @@ describe('nextPriority', () => {
 })
 
 describe('canShift', () => {
-  it('allows an open task with no search under "Tất cả" and "Đang làm"', () => {
+  it('allows an open task with no search under "All" and "Open"', () => {
     expect(canShift({ done: false, searching: false, filter: 'all' })).toBe(true)
     expect(canShift({ done: false, searching: false, filter: 'open' })).toBe(true)
   })
 
-  it('refuses a done task, a search, and the filter "Đã xong"', () => {
+  it('refuses a done task, a search, and the filter "Done"', () => {
     expect(canShift({ done: true, searching: false, filter: 'all' })).toBe(false)
     expect(canShift({ done: false, searching: true, filter: 'all' })).toBe(false)
     expect(canShift({ done: false, searching: false, filter: 'done' })).toBe(false)

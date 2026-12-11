@@ -23,7 +23,7 @@ function isDone(task: Task): task is DoneTask {
 }
 
 export function emptyWorkspace(listId: ListId): Workspace {
-  const name = parseListName('Việc của tôi')
+  const name = parseListName('My tasks')
   if (name === null) throw new Error('the default list name is invalid')
   return { version: 1, lists: [{ id: listId, name, tasks: [] }], soundOn: false }
 }

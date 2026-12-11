@@ -36,7 +36,7 @@ const summary = (workspace: Workspace) => workspace.lists.map((list) => [list.na
 describe('loadWorkspace', () => {
   it('starts with one empty list when the store is empty', () => {
     const loaded = loadWorkspace(memoryStore())
-    expect(summary(loaded.workspace)).toEqual([['Việc của tôi', 0]])
+    expect(summary(loaded.workspace)).toEqual([['My tasks', 0]])
     expect(loaded.notice).toBe('none')
   })
 
@@ -53,7 +53,7 @@ describe('loadWorkspace', () => {
     const store = memoryStore({ [WORKSPACE_KEY]: text })
     const loaded = loadWorkspace(store)
     expect(loaded.notice).toBe('corrupt')
-    expect(summary(loaded.workspace)).toEqual([['Việc của tôi', 0]])
+    expect(summary(loaded.workspace)).toEqual([['My tasks', 0]])
     expect(store.getItem(BACKUP_KEY)).toBe(text)
   })
 
@@ -64,7 +64,7 @@ describe('loadWorkspace', () => {
       },
       setItem: () => {},
     })
-    expect(summary(loaded.workspace)).toEqual([['Việc của tôi', 0]])
+    expect(summary(loaded.workspace)).toEqual([['My tasks', 0]])
   })
 
   it('reports corrupt text even when the backup write fails', () => {
@@ -75,7 +75,7 @@ describe('loadWorkspace', () => {
       },
     })
     expect(loaded.notice).toBe('corrupt')
-    expect(summary(loaded.workspace)).toEqual([['Việc của tôi', 0]])
+    expect(summary(loaded.workspace)).toEqual([['My tasks', 0]])
   })
 })
 

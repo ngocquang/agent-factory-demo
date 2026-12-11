@@ -4,9 +4,9 @@ import { doneTasks, openTasks } from '../domain/workspace.ts'
 export type Filter = 'all' | 'open' | 'done'
 
 export const FILTERS: readonly { readonly value: Filter; readonly label: string }[] = [
-  { value: 'all', label: 'Tất cả' },
-  { value: 'open', label: 'Đang làm' },
-  { value: 'done', label: 'Đã xong' },
+  { value: 'all', label: 'All' },
+  { value: 'open', label: 'Open' },
+  { value: 'done', label: 'Done' },
 ]
 
 export type PageSection = 'blank' | 'open' | 'seal' | 'done' | 'nothing-done'

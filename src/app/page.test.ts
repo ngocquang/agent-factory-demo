@@ -32,7 +32,7 @@ describe('pageSections', () => {
     expect(pageSections(listWith([]), 'done')).toEqual(['blank'])
   })
 
-  it('shows the open tasks and the done group under "Tất cả"', () => {
+  it('shows the open tasks and the done group under "All"', () => {
     expect(pageSections(listWith(['open', 'done']), 'all')).toEqual(['open', 'done'])
     expect(pageSections(listWith(['open']), 'all')).toEqual(['open'])
   })
@@ -43,12 +43,12 @@ describe('pageSections', () => {
     expect(pageSections(listWith(['done']), 'done')).toEqual(['seal', 'done'])
   })
 
-  it('hides the done group under "Đang làm" and the open tasks under "Đã xong"', () => {
+  it('hides the done group under "Open" and the open tasks under "Done"', () => {
     expect(pageSections(listWith(['open', 'done']), 'open')).toEqual(['open'])
     expect(pageSections(listWith(['open', 'done']), 'done')).toEqual(['done'])
   })
 
-  it('says that nothing is done yet when "Đã xong" has no result', () => {
+  it('says that nothing is done yet when "Done" has no result', () => {
     expect(pageSections(listWith(['open']), 'done')).toEqual(['nothing-done'])
   })
 })

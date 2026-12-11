@@ -32,17 +32,17 @@ function messageFor(target: Parameters<typeof planDelete>[1]): string {
 
 describe('deleteMessage', () => {
   it('counts the deleted tasks', () => {
-    expect(messageFor({ kind: 'task', taskId: workspace().lists[0].tasks[0].id })).toBe('Đã xoá 1 việc')
-    expect(messageFor({ kind: 'done', listId: workspace().lists[0].id })).toBe('Đã xoá 2 việc')
+    expect(messageFor({ kind: 'task', taskId: workspace().lists[0].tasks[0].id })).toBe('Deleted 1 task')
+    expect(messageFor({ kind: 'done', listId: workspace().lists[0].id })).toBe('Deleted 2 tasks')
   })
 
   it('names the deleted list', () => {
-    expect(messageFor({ kind: 'list', listId: workspace().lists[0].id })).toBe('Đã xoá danh sách «Nhà»')
+    expect(messageFor({ kind: 'list', listId: workspace().lists[0].id })).toBe('Deleted list “Nhà”')
   })
 })
 
 describe('noMatchMessage', () => {
   it('quotes the search text', () => {
-    expect(noMatchMessage('viec nha')).toBe('Không tìm thấy việc nào khớp «viec nha».')
+    expect(noMatchMessage('viec nha')).toBe('No tasks match “viec nha”.')
   })
 })

@@ -64,10 +64,10 @@ const doneIds = (workspace: Workspace, listId: ListId = L1) => ids(doneTasks(lis
 const allIds = (workspace: Workspace, listId: ListId = L1) => ids(listOf(workspace, listId).tasks)
 
 describe('first run', () => {
-  it('starts with one empty list named "Việc của tôi" and sound off', () => {
+  it('starts with one empty list named "My tasks" and sound off', () => {
     const workspace = emptyWorkspace(L1)
     expect(workspace.lists.map((list) => [list.id, list.name, list.tasks.length])).toEqual([
-      ['l1', 'Việc của tôi', 0],
+      ['l1', 'My tasks', 0],
     ])
     expect(workspace.soundOn).toBe(false)
   })
