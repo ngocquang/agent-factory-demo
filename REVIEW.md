@@ -1,7 +1,6 @@
 # Hướng dẫn review
 
-File này nói cho người review, người hay agent, biết cần kiểm tra gì trong một thay đổi của MyWorks. Đọc [docs/intents/todo-app.md](docs/intents/todo-app.md) để biết hành vi mong muốn và [docs/GLOSSARY.md](docs/GLOSSARY.md) để biết các thuật ngữ.
-
+File này nói cho người review, người hay agent, biết cần kiểm tra gì trong một thay đổi của MyWorks.
 ## Phạm vi
 
 - Chỉ review những dòng mà thay đổi thêm hoặc sửa.

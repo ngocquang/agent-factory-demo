@@ -13,8 +13,6 @@
 - Phím tắt: `N` thêm việc, `/` tìm kiếm, `?` trợ giúp, `E` sửa, `Space` hoàn thành, `P` đổi mức ưu tiên, `1`–`9` chuyển danh sách, `Esc` đóng.
 - Đồng bộ giữa các tab trình duyệt mà không cần tải lại trang.
 
-Xem [docs/intents/todo-app.md](docs/intents/todo-app.md) để biết thêm chi tiết.
-
 ## Công nghệ sử dụng
 
 - [React 19](https://react.dev/)
@@ -33,8 +31,3 @@ pnpm build     # type-check and build for production
 pnpm test      # run tests
 pnpm lint      # run oxlint
 ```
-
-## Tài liệu
-
-- [docs/intents/todo-app.md](docs/intents/todo-app.md): mục đích và hành vi dự kiến của ứng dụng.
-- [docs/GLOSSARY.md](docs/GLOSSARY.md): bảng thuật ngữ.
