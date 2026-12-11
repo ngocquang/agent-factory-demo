@@ -49,7 +49,7 @@ Other surfaces, not driven by this skill:
    agent-browser --session <S> wait --text 'My tasks'
    ```
 
-   A new session starts with empty storage. The page shows one list «My tasks», no tasks, and the text `Write your first task on the line above.` Chrome can print a warning that it is behind the stable release. The warning does not block the run.
+   A new session starts with empty storage. The page shows one list «My tasks», no tasks, and the text `Just write your first task.` Chrome can print a warning that it is behind the stable release. The warning does not block the run.
 
 To get the first-run state again, close the session and open it again (Cleanup step 1, then Launch step 6). Do not clear or write storage to reset state.
 
