@@ -13,10 +13,10 @@ const today = day('2026-11-19')
 
 describe('dueLabel', () => {
   it.each([
-    ['2026-11-19', 'Today', 'today'],
-    ['2026-11-20', 'Tomorrow', 'later'],
-    ['2026-11-18', 'Overdue 1 day', 'overdue'],
-    ['2026-11-12', 'Overdue 7 days', 'overdue'],
+    ['2026-11-19', 'Hôm nay', 'today'],
+    ['2026-11-20', 'Ngày mai', 'later'],
+    ['2026-11-18', 'Quá hạn 1 ngày', 'overdue'],
+    ['2026-11-12', 'Quá hạn 7 ngày', 'overdue'],
     ['2026-11-26', '26 thg 11', 'later'],
     ['2027-01-05', '5 thg 1, 2027', 'later'],
   ])('labels a due date of %s as %s', (due, text, tone) => {

@@ -1,18 +1,18 @@
 import type { DeletePlan, Priority } from '../domain/types.ts'
 
 export const PRIORITY_LABELS: Readonly<Record<Priority, string>> = {
-  none: 'None',
-  low: 'Low',
-  medium: 'Medium',
-  high: 'High',
+  none: 'Không',
+  low: 'Thấp',
+  medium: 'Trung bình',
+  high: 'Cao',
 }
 
 export function noMatchMessage(query: string): string {
-  return `No tasks match “${query}”.`
+  return `Không có việc nào khớp “${query}”.`
 }
 
 export function deleteMessage(plan: DeletePlan): string {
   return plan.undo.type === 'list/restored'
-    ? `Deleted list “${plan.undo.list.name}”`
-    : `${plan.count === 1 ? 'Deleted 1 task' : `Deleted ${plan.count} tasks`}`
+    ? `Đã xóa danh sách “${plan.undo.list.name}”`
+    : `${plan.count === 1 ? 'Đã xóa 1 việc' : `Đã xóa ${plan.count} việc`}`
 }

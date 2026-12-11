@@ -28,9 +28,9 @@ export function todayHeading(today: LocalDate): string {
 
 export function dueLabel(due: LocalDate, today: LocalDate): DueLabel {
   const days = daysUntil(due, today)
-  if (days < 0) return { text: `${-days === 1 ? 'Overdue 1 day' : `Overdue ${-days} days`}`, tone: 'overdue' }
-  if (days === 0) return { text: 'Today', tone: 'today' }
-  if (days === 1) return { text: 'Tomorrow', tone: 'later' }
+  if (days < 0) return { text: `${-days === 1 ? 'Quá hạn 1 ngày' : `Quá hạn ${-days} ngày`}`, tone: 'overdue' }
+  if (days === 0) return { text: 'Hôm nay', tone: 'today' }
+  if (days === 1) return { text: 'Ngày mai', tone: 'later' }
   const format = due.slice(0, 4) === today.slice(0, 4) ? shortFormat : shortFormatWithYear
   return { text: format.format(calendarDay(due)), tone: 'later' }
 }
