@@ -26,11 +26,11 @@ export function SheetHeader({ today, query, searchRef, onQuery, soundOn, onSound
         <SearchField query={query} inputRef={searchRef} onChange={onQuery} />
         <button type="button" className="tool-button" aria-pressed={soundOn} onClick={() => onSound(!soundOn)}>
           <SoundGlyph on={soundOn} />
-          <span className="tool-label">Âm thanh</span>
+          <span className="tool-label">Sound</span>
         </button>
         <button type="button" className="tool-button" aria-haspopup="dialog" aria-keyshortcuts="?" onClick={onHelp}>
           <HelpGlyph />
-          <span className="tool-label">Phím tắt</span>
+          <span className="tool-label">Shortcuts</span>
         </button>
       </div>
     </header>

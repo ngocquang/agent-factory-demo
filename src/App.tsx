@@ -229,7 +229,7 @@ export default function App() {
                 <motion.section
                   key="search"
                   className="page"
-                  aria-label="Kết quả tìm kiếm"
+                  aria-label="Search results"
                   variants={resultsVariants}
                   initial="enter"
                   animate="center"
@@ -241,7 +241,7 @@ export default function App() {
                 <motion.section
                   key={list.id}
                   className="page"
-                  aria-label={`Việc trong «${list.name}»`}
+                  aria-label={`Tasks in «${list.name}»`}
                   custom={direction}
                   variants={pageVariants}
                   initial="enter"

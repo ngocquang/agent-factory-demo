@@ -20,10 +20,10 @@ export function PageFooter({ openCount, doneCount, filter, onFilter, onClearDone
     <motion.footer layout="position" transition={{ layout: layoutSpring }} className="page-footer">
       <p className="counter">
         <RollingNumber value={openCount} />
-        <span>việc đang làm</span>
+        <span>open tasks</span>
       </p>
       <fieldset className="filter">
-        <legend className="visually-hidden">Lọc việc</legend>
+        <legend className="visually-hidden">Filter tasks</legend>
         {FILTERS.map(({ value, label }) => (
           <label key={value} className="filter-option">
             <input
@@ -46,7 +46,7 @@ export function PageFooter({ openCount, doneCount, filter, onFilter, onClearDone
         ))}
       </fieldset>
       <button type="button" className="clear-done" disabled={doneCount === 0} onClick={onClearDone}>
-        Xoá mục đã xong
+        Clear done
       </button>
     </motion.footer>
   )

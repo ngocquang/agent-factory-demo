@@ -22,7 +22,7 @@ export function Toast({ note, onUndo }: ToastProps) {
           >
             <p className="toast-message">{note.message}</p>
             <button type="button" className="toast-undo" onClick={(event) => onUndo(document.activeElement === event.currentTarget)}>
-              Hoàn tác
+              Undo
             </button>
             <span className="toast-timer" aria-hidden="true" />
           </motion.div>

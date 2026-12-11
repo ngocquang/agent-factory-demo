@@ -45,14 +45,14 @@ function HelpDialog({ onClose }: { readonly onClose: () => void }) {
       <motion.div className="help-card" variants={helpCardVariants}>
         <div className="help-head">
           <h2 className="help-title" id={titleId}>
-            Phím tắt
+            Keyboard shortcuts
           </h2>
-          <button type="button" className="help-close" aria-label="Đóng bảng phím tắt" onClick={onClose}>
+          <button type="button" className="help-close" aria-label="Close keyboard shortcuts" onClick={onClose}>
             <CloseGlyph size={16} />
           </button>
         </div>
         <p className="help-lead">
-          Bạn có thể dùng bàn phím thay cho chuột. Phím tắt không chạy khi bạn đang gõ chữ trong một ô.
+          You can use the keyboard instead of the mouse. Shortcuts are disabled while you are typing in a field.
         </p>
         <dl className="help-list">
           {SHORTCUTS.map((shortcut) => (

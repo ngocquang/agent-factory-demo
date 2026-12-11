@@ -40,7 +40,7 @@ export function EmptyPage() {
           transition={{ delay: 0.12 + STROKES.length * 0.14 + 0.2, type: 'spring', visualDuration: 0.3, bounce: 0.5 }}
         />
       </svg>
-      <p className="blank-note">Viết việc đầu tiên của bạn lên dòng kẻ phía trên nhé.</p>
+      <p className="blank-note">Write your first task on the line above.</p>
     </div>
   )
 }

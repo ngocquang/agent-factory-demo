@@ -56,7 +56,7 @@ function SectionBody({ section, entering, props }: SectionBodyProps) {
         />
       )
     case 'nothing-done':
-      return <p className="nothing-done">Chưa có việc nào xong trong danh sách này.</p>
+      return <p className="nothing-done">No tasks are done in this list yet.</p>
     default: {
       const exhaustive: never = section
       return exhaustive

@@ -31,7 +31,7 @@ export function DueControl({ due, today, onChange }: DueControlProps) {
         ref={chipRef}
         type="button"
         className="chip"
-        aria-label={label === null ? 'Đặt hạn chót' : `Hạn chót: ${label.text}. Đổi hạn chót`}
+        aria-label={label === null ? 'Set due date' : `Due: ${label.text}. Change due date`}
         onClick={openPicker}
       >
         <CalendarGlyph />
@@ -50,7 +50,7 @@ export function DueControl({ due, today, onChange }: DueControlProps) {
         <button
           type="button"
           className="chip-clear"
-          aria-label="Bỏ hạn chót"
+          aria-label="Remove due date"
           onClick={(event) => {
             onChange(null)
             if (document.activeElement === event.currentTarget) chipRef.current?.focus()

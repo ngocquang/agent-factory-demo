@@ -35,7 +35,7 @@ export function SealMark({ stamp, onStamped }: SealMarkProps) {
         animate={{ opacity: 1, scale: 1, rotate: -6 }}
         transition={{ type: 'spring', visualDuration: 0.3, bounce: 0.34 }}
       >
-        <svg viewBox="0 0 120 120" className="seal-art" role="img" aria-label="Dấu son: mọi việc đã xong">
+        <svg viewBox="0 0 120 120" className="seal-art" role="img" aria-label="Red seal: all tasks done">
           <defs>
             <filter id={wearId} x="-6%" y="-6%" width="112%" height="112%">
               <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="11" result="noise" />
@@ -55,16 +55,16 @@ export function SealMark({ stamp, onStamped }: SealMarkProps) {
               d="M22.6 21.1c25-1.8 50-1.6 75.1-.3 1.4 25.9 1.5 51.7.4 77.6-25.1 1.7-50.3 1.5-75.4.3-1.4-25.8-1.4-51.7-.1-77.6z"
             />
             <text className="seal-text" x="60" y="56" textAnchor="middle">
-              Đã
+              All
             </text>
             <text className="seal-text" x="60" y="88" textAnchor="middle">
-              xong
+              done
             </text>
           </g>
         </svg>
         {stamped && <span className="seal-splash" aria-hidden="true" />}
       </motion.div>
-      <p className="seal-note">Xong hết rồi. Nghỉ tay một chút nhé.</p>
+      <p className="seal-note">All done. Take a little break.</p>
     </div>
   )
 }

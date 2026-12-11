@@ -30,24 +30,24 @@ export function ListTabs({ lists, activeId, onSelect, onAdd, onRename, onDelete 
   }, [activeId])
 
   return (
-    <nav className="tabs" aria-label="Danh sách việc">
+    <nav className="tabs" aria-label="Task lists">
       <ul className="tab-row">
         {lists.map((list) => {
           const active = list.id === activeId
           const count = openTasks(list).length
           const entries: MenuEntry[] = [
-            { kind: 'action', key: 'rename', label: 'Đổi tên', onSelect: () => setRenamingId(list.id) },
+            { kind: 'action', key: 'rename', label: 'Rename', onSelect: () => setRenamingId(list.id) },
           ]
           if (lists.length > 1) {
-            entries.push({ kind: 'action', key: 'delete', label: 'Xoá danh sách', onSelect: () => onDelete(list.id) })
+            entries.push({ kind: 'action', key: 'delete', label: 'Delete list', onSelect: () => onDelete(list.id) })
           }
           return (
             <li key={list.id} ref={active ? activeRef : undefined} className="tab-slot" data-active={active || undefined}>
               {renamingId === list.id ? (
                 <ListNameField
                   initial={list.name}
-                  label={`Đổi tên danh sách «${list.name}»`}
-                  placeholder="Tên danh sách"
+                  label={`Rename list «${list.name}»`}
+                  placeholder="List name"
                   requireName={false}
                   onSubmit={(name, byKey) => {
                     onRename(list.id, name)
@@ -73,13 +73,13 @@ export function ListTabs({ lists, activeId, onSelect, onAdd, onRename, onDelete 
                     {count > 0 && (
                       <span className="tab-count">
                         <span aria-hidden="true">{count}</span>
-                        <span className="visually-hidden">, {count} việc đang làm</span>
+                        <span className="visually-hidden">, {count} open</span>
                       </span>
                     )}
                   </button>
                   {active && (
                     <Menu
-                      label={`Tuỳ chọn cho danh sách «${list.name}»`}
+                      label={`Options for list «${list.name}»`}
                       triggerClassName="tab-menu-trigger"
                       align="start"
                       trigger={<DotsGlyph />}
@@ -95,8 +95,8 @@ export function ListTabs({ lists, activeId, onSelect, onAdd, onRename, onDelete 
           {adding ? (
             <ListNameField
               initial=""
-              label="Tên danh sách mới"
-              placeholder="Tên danh sách"
+              label="New list name"
+              placeholder="List name"
               requireName
               onSubmit={(name) => {
                 setAdding(false)
@@ -112,11 +112,11 @@ export function ListTabs({ lists, activeId, onSelect, onAdd, onRename, onDelete 
               ref={newTabRef}
               type="button"
               className="tab tab-new"
-              aria-label="Thêm danh sách"
+              aria-label="Add list"
               onClick={() => setAdding(true)}
             >
               <PlusGlyph />
-              <span className="tab-new-label">Danh sách</span>
+              <span className="tab-new-label">List</span>
             </button>
           )}
         </li>

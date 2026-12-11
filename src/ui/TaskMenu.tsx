@@ -19,17 +19,17 @@ export function TaskMenu({ task, listId, lists, actions }: TaskMenuProps) {
     label: list.name,
     onSelect: () => actions.move(task.id, list.id),
   }))
-  const heading: MenuEntry[] = targets.length === 0 ? [] : [{ kind: 'heading', key: 'move', label: 'Chuyển sang…' }]
+  const heading: MenuEntry[] = targets.length === 0 ? [] : [{ kind: 'heading', key: 'move', label: 'Move to…' }]
   const entries: MenuEntry[] = [
-    { kind: 'action', key: 'edit', label: 'Sửa', onSelect: () => actions.startEdit(task.id) },
+    { kind: 'action', key: 'edit', label: 'Edit', onSelect: () => actions.startEdit(task.id) },
     ...heading,
     ...moves,
     { kind: 'divider', key: 'divider' },
-    { kind: 'action', key: 'delete', label: 'Xoá', onSelect: () => actions.remove(task.id) },
+    { kind: 'action', key: 'delete', label: 'Delete', onSelect: () => actions.remove(task.id) },
   ]
   return (
     <Menu
-      label={`Tuỳ chọn cho việc «${task.title}»`}
+      label={`Options for task «${task.title}»`}
       triggerClassName="task-menu-trigger"
       align="end"
       trigger={<DotsGlyph />}

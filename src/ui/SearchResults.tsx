@@ -43,7 +43,7 @@ function NoMatch({ query }: { readonly query: string }) {
       <p className="no-match-note" role="status">
         {noMatchMessage(query)}
       </p>
-      <p className="no-match-hint">Bạn thử gõ ngắn hơn. Không cần gõ dấu vẫn tìm được.</p>
+      <p className="no-match-hint">Try a shorter search. Partial words will match too.</p>
     </div>
   )
 }
@@ -54,7 +54,7 @@ export function SearchResults({ groups, query, today, onOpen }: SearchResultsPro
   return (
     <>
       <p className="visually-hidden" role="status">
-        {`${count} việc khớp trong ${groups.length} danh sách`}
+        {`${count} ${count === 1 ? 'task matches' : 'tasks match'} in ${groups.length} ${groups.length === 1 ? 'list' : 'lists'}`}
       </p>
       <AnimatePresence initial={false} mode="popLayout">
         {groups.map((group) => (
@@ -105,7 +105,7 @@ export function SearchResults({ groups, query, today, onOpen }: SearchResultsPro
                             {due.text}
                           </span>
                         )}
-                        {done && <span className="visually-hidden">, đã xong</span>}
+                        {done && <span className="visually-hidden">, done</span>}
                       </button>
                     </motion.li>
                   )

@@ -49,8 +49,8 @@ export function AddTaskForm({ listName, inputRef, onAdd }: AddTaskFormProps) {
           type="text"
           className="add-task-input"
           maxLength={TASK_TITLE_MAX}
-          placeholder="Viết một việc cần làm…"
-          aria-label={`Việc mới cho «${listName}»`}
+          placeholder="Write a task…"
+          aria-label={`New task for «${listName}»`}
           aria-invalid={invalid}
           aria-describedby={hintId}
           autoComplete="off"
@@ -62,11 +62,11 @@ export function AddTaskForm({ listName, inputRef, onAdd }: AddTaskFormProps) {
           }}
         />
         <button type="button" className="add-task-submit" onClick={submit}>
-          Thêm
+          Add
         </button>
       </div>
       <p id={hintId} className="add-task-hint" aria-live="polite">
-        {invalid ? 'Bạn chưa viết gì. Hãy gõ vài chữ rồi nhấn Enter.' : ''}
+        {invalid ? 'You haven\'t written anything yet. Type a few words, then press Enter.' : ''}
       </p>
     </div>
   )
