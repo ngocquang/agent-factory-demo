@@ -27,7 +27,7 @@
   right: -22vmax;
   bottom: -20vmax;
   background:
-    radial-gradient(closest-side at 52% 46%, rgb(75 60 145 / 0.14), rgb(75 60 145 / 0.05) 60%, transparent),
+    radial-gradient(closest-side at 52% 46%, rgb(30 58 138 / 0.14), rgb(30 58 138 / 0.05) 60%, transparent),
     radial-gradient(closest-side at 32% 66%, rgb(30 26 21 / 0.07), transparent 72%);
   animation: wash-b 82s ease-in-out infinite alternate;
 }
