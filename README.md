@@ -1,40 +1,40 @@
 # MyWorks
 
-**MyWorks** (package `so-muc`) là ứng dụng todo list một trang chạy ngay trên trình duyệt. Dữ liệu lưu trong `localStorage`, không cần backend. Giao diện đẹp với nhiều animation, như nét mực gạch tên việc đã xong và confetti khi hoàn thành hết việc của một danh sách.
+**MyWorks** (package `so-muc`) is a single-page todo list app that runs in the browser. Data is stored in `localStorage`, so no backend is needed. The interface is polished and animated: an ink stroke crosses out finished tasks, and confetti falls when every task in a list is done.
 
-## Tính năng chính
+## Features
 
-- Thêm và sửa việc, đặt độ ưu tiên và hạn chót.
-- Nhóm việc đã xong riêng, tách khỏi phần "Việc của tôi".
-- Nhiều danh sách việc.
-- Sắp xếp bằng kéo thả hoặc `Alt+↑` / `Alt+↓`.
-- `Hoàn tác` sau khi xoá việc.
-- Tìm kiếm không phân biệt dấu.
-- Phím tắt: `N` thêm việc, `/` tìm kiếm, `?` xem trợ giúp, `E` sửa, `Space` hoàn thành, `P` đổi độ ưu tiên, `1`–`9` chuyển danh sách, `Esc` đóng.
-- Đồng bộ giữa các tab trình duyệt, không cần tải lại trang.
+- Add and edit tasks, set a priority and a due date.
+- Finished tasks sit in their own group, apart from the open tasks.
+- Multiple lists of tasks.
+- Reorder by drag and drop or with `Alt+↑` / `Alt+↓`.
+- `Undo` after deleting a task.
+- Search that ignores diacritics.
+- Keyboard shortcuts: `N` add a task, `/` search, `?` help, `E` edit, `Space` complete, `P` change priority, `1`–`9` switch list, `Esc` close.
+- Syncs across browser tabs without a reload.
 
-Chi tiết xem [docs/intents/todo-app.md](docs/intents/todo-app.md).
+See [docs/intents/todo-app.md](docs/intents/todo-app.md) for details.
 
-## Công nghệ
+## Tech stack
 
 - [React 19](https://react.dev/)
 - [Vite](https://vite.dev/)
 - [TypeScript](https://www.typescriptlang.org/)
-- [motion](https://motion.dev/) cho animation
-- [vitest](https://vitest.dev/) cho kiểm thử
-- [oxlint](https://oxc.rs/docs/guide/usage/linter) cho lint
+- [motion](https://motion.dev/) for animation
+- [vitest](https://vitest.dev/) for tests
+- [oxlint](https://oxc.rs/docs/guide/usage/linter) for linting
 
-## Cách chạy
+## Running
 
 ```sh
-pnpm install   # cài các gói
-pnpm dev       # chạy server phát triển (hoặc ./run-dev.sh)
-pnpm build     # kiểm tra kiểu và build bản production
-pnpm test      # chạy kiểm thử
-pnpm lint      # chạy oxlint
+pnpm install   # install packages
+pnpm dev       # start the dev server (or ./run-dev.sh)
+pnpm build     # type-check and build for production
+pnpm test      # run tests
+pnpm lint      # run oxlint
 ```
 
-## Tài liệu
+## Documentation
 
-- [docs/intents/todo-app.md](docs/intents/todo-app.md): mục đích và hành vi mong muốn của ứng dụng.
-- [docs/GLOSSARY.md](docs/GLOSSARY.md): bảng thuật ngữ.
+- [docs/intents/todo-app.md](docs/intents/todo-app.md): the purpose and intended behavior of the app.
+- [docs/GLOSSARY.md](docs/GLOSSARY.md): glossary of terms.

@@ -46,10 +46,10 @@ Other surfaces, not driven by this skill:
 
    ```bash
    agent-browser --session <S> open http://127.0.0.1:5199/
-   agent-browser --session <S> wait --text 'Việc của tôi'
+   agent-browser --session <S> wait --text 'My tasks'
    ```
 
-   A new session starts with empty storage. The page shows one list «Việc của tôi», no tasks, and the text `Viết việc đầu tiên của bạn lên dòng kẻ phía trên nhé.` Chrome can print a warning that it is behind the stable release. The warning does not block the run.
+   A new session starts with empty storage. The page shows one list «My tasks», no tasks, and the text `Write your first task on the line above.` Chrome can print a warning that it is behind the stable release. The warning does not block the run.
 
 To get the first-run state again, close the session and open it again (Cleanup step 1, then Launch step 6). Do not clear or write storage to reset state.
 
@@ -89,7 +89,7 @@ Read [features/README.md](features/README.md) first. Each feature file is a reci
 Conventions:
 
 - Find controls by ARIA role and accessible name: `agent-browser --session <S> find role <role> <action> --name '<name>'`. Copy names verbatim, with the Vietnamese diacritics and the «» marks.
-- `--name` matches a substring: `--name 'Nhà cửa'` clicked the tab `Nhà cửa , 1 việc đang làm`. When one name was an exact match, agent-browser took it: `--name 'Thêm'` clicked the add button, not `Thêm danh sách`. Nobody has tested two substring matches without an exact match. Take a snapshot after each action to confirm the target.
+- `--name` matches a substring: `--name 'Nhà cửa'` clicked the tab `Nhà cửa , 1 open`. When one name was an exact match, agent-browser took it: `--name 'Add'` clicked the add button, not `Add list`. Nobody has tested two substring matches without an exact match. Take a snapshot after each action to confirm the target.
 - Do not use `--exact` with `find role`. `find role button click --name 'Nhà cửa' --exact` failed in the observed run. Use a substring name. `--exact` works with `find text`.
 - Use `@eN` refs from `snapshot -i` only until the page changes. Take a new snapshot after each change.
 - `snapshot -c` can leave out the text of a live region, such as the empty-title hint. Read such text with `get text '<selector>'`.
@@ -111,32 +111,32 @@ Stable handles, seen live on 2026-11-20:
 | Control | Role | Accessible name |
 | --- | --- | --- |
 | Sheet | `article` | `MyWorks` |
-| Search field | `searchbox` | `Tìm việc trong mọi danh sách` |
-| Clear search | `button` | `Xoá chữ đang tìm` |
-| Sound toggle | `button` | `Âm thanh` (read `aria-pressed` with `get attr`) |
-| Help | `button` | `Phím tắt`, opens `dialog` `Phím tắt` with `button` `Đóng bảng phím tắt` |
-| List tabs | `navigation` | `Danh sách việc` |
-| List tab | `button` | `<list>`, or `<list> , N việc đang làm` |
-| List menu (active tab only) | `button` | `Tuỳ chọn cho danh sách «<list>»` |
-| List menu items | `menuitem` | `Đổi tên`, `Xoá danh sách` (only with 2 lists or more) |
-| New list | `button` | `Thêm danh sách`, opens `textbox` `Tên danh sách mới` |
-| Rename field | `textbox` | `Đổi tên danh sách «<list>»` |
-| Add field | `textbox` | `Việc mới cho «<list>»` |
-| Add button | `button` | `Thêm` |
-| List page | `region` | `Việc trong «<list>»` |
-| Open tasks | `list` | `Việc đang làm` |
+| Search field | `searchbox` | `Search tasks in all lists` |
+| Clear search | `button` | `Clear search` |
+| Sound toggle | `button` | `Sound` (read `aria-pressed` with `get attr`) |
+| Help | `button` | `Shortcuts`, opens `dialog` `Shortcuts` with `button` `Close keyboard shortcuts` |
+| List tabs | `navigation` | `Task lists` |
+| List tab | `button` | `<list>`, or `<list> , N open` |
+| List menu (active tab only) | `button` | `Options for list «<list>»` |
+| List menu items | `menuitem` | `Rename`, `Delete list` (only with 2 lists or more) |
+| New list | `button` | `Add list`, opens `textbox` `New list name` |
+| Rename field | `textbox` | `Rename list «<list>»` |
+| Add field | `textbox` | `New task for «<list>»` |
+| Add button | `button` | `Add` |
+| List page | `region` | `Tasks in «<list>»` |
+| Open tasks | `list` | `Open tasks` |
 | Task checkbox | `checkbox` | `<title>` |
-| Priority | `button` | `Ưu tiên: Không`, `Thấp`, `Vừa`, or `Cao`; items are `menuitemradio` |
-| Due date | `button` | `Đặt hạn chót`, or `Hạn chót: <label>. Đổi hạn chót`; `<label>` is `Hôm nay`, `Ngày mai`, `Quá hạn N ngày`, or a short date; clear is `Bỏ hạn chót` |
-| Task menu | `button` | `Tuỳ chọn cho việc «<title>»` |
-| Task menu items | `menuitem` | `Sửa`, one item per other list, `Xoá` |
-| Title editor | `textbox` | `Sửa tên việc` |
-| Done group | `region` | `Đã xong <n>`, toggle `button` `Đã xong <n>` (no toggle in the filter `Đã xong`) |
-| Filter | `radio` | `Tất cả`, `Đang làm`, `Đã xong` |
-| Clear done | `button` | `Xoá mục đã xong` |
-| Undo toast | `button` | `Hoàn tác` |
-| Search results | `region` | `Kết quả tìm kiếm` |
-| Seal | `img` | `Dấu son: mọi việc đã xong` |
+| Priority | `button` | `Priority: None`, `Low`, `Medium`, or `High`; items are `menuitemradio` |
+| Due date | `button` | `Set due date`, or `Due: <label>. Change due date`; `<label>` is `Today`, `Tomorrow`, `Overdue N days`, or a short date; clear is `Remove due date` |
+| Task menu | `button` | `Options for task «<title>»` |
+| Task menu items | `menuitem` | `Edit`, one item per other list, `Delete` |
+| Title editor | `textbox` | `Edit task title` |
+| Done group | `region` | `Done <n>`, toggle `button` `Done <n>` (no toggle in the filter `Done`) |
+| Filter | `radio` | `All`, `Open`, `Done` |
+| Clear done | `button` | `Clear done` |
+| Undo toast | `button` | `Undo` |
+| Search results | `region` | `Search results` |
+| Seal | `img` | `Red seal: all tasks done` |
 
 ## Evidence
 

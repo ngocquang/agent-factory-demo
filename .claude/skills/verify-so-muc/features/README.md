@@ -5,7 +5,7 @@ This directory is the maintained source for verifying the user-facing behavior o
 ## Baseline preconditions
 
 - MyWorks runs at `http://127.0.0.1:5199/`, started by you as in the Launch section of [../SKILL.md](../SKILL.md).
-- Your agent-browser session `<S>` is new, so storage is empty: one list «Việc của tôi» and no tasks.
+- Your agent-browser session `<S>` is new, so storage is empty: one list «My tasks» and no tasks.
 - Doctor passes: the title is `MyWorks`, `get url` is the expected URL, and the session is yours.
 - Never drive an instance that this verification run did not start.
 
@@ -49,7 +49,7 @@ Keep implementation details out of the map. Name only user paths, stable handles
 
 ## Features
 
-- [Add a task](./add-task.md) covers Enter, the `Thêm` button, the `N` shortcut, empty-title rejection, reload persistence, and a second tab.
+- [Add a task](./add-task.md) covers Enter, the `Add` button, the `N` shortcut, empty-title rejection, reload persistence, and a second tab.
 - [Change a task](./task-actions.md) covers title edit, priority, due date, move to another list, and delete with undo.
 - [Complete tasks and the done group](./done-group.md) covers the ink strike, the seal, reopen, the filter, and clear done with undo.
 - [Lists](./lists.md) covers create, switch, rename, and delete with undo.
@@ -57,6 +57,6 @@ Keep implementation details out of the map. Name only user paths, stable handles
 
 ## Not mapped yet
 
-The help sheet (`Phím tắt`), the sound toggle, the corrupt-data notice, the save-failure banner, drag reorder and `Alt+↑`/`Alt+↓`, the pointer light and tilt, confetti, reduced motion, the 360 px layout, and the refresh at local midnight.
+The help sheet (`Shortcuts`), the sound toggle, the corrupt-data notice, the save-failure banner, drag reorder and `Alt+↑`/`Alt+↓`, the pointer light and tilt, confetti, reduced motion, the 360 px layout, and the refresh at local midnight.
 
 The corrupt-data notice and the save-failure banner have no user path to their trigger. A recipe for them must write bad text to `so-muc.workspace` or block storage. Mark that step as verification scaffolding.
