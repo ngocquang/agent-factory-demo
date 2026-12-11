@@ -18,7 +18,7 @@ type SheetHeaderProps = {
 export function SheetHeader({ today, query, searchRef, onQuery, soundOn, onSound, onHelp }: SheetHeaderProps) {
   return (
     <header className="sheet-header">
-      <h1 className="wordmark">Sổ Mực</h1>
+      <h1 className="wordmark">MyWorks</h1>
       <p className="today">
         <time dateTime={today}>{todayHeading(today)}</time>
       </p>

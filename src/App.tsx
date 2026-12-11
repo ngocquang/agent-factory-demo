@@ -203,7 +203,7 @@ export default function App() {
       <InkWash />
       {saveFailed && <SaveBanner />}
       <main className="desk">
-        <motion.article ref={sheetRef} className="sheet" aria-label="Sổ Mực" style={light.tilt}>
+        <motion.article ref={sheetRef} className="sheet" aria-label="MyWorks" style={light.tilt}>
           {corruptNoticeOpen && <CorruptNote onClose={closeCorruptNotice} />}
           <SheetHeader
             today={today}
