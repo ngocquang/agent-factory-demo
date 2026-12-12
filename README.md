@@ -33,3 +33,4 @@ pnpm build     # type-check and build for production
 pnpm test      # run tests
 pnpm lint      # run oxlint
 ```
+Made with Agent Factory.
