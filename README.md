@@ -39,3 +39,4 @@ pnpm lint      # run oxlint
 ```
 Made with Agent Factory.
 Contributions are welcome.
+The factory smoke test ran.
