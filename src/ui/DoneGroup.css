@@ -1,0 +1,48 @@
+.done-group {
+  margin-top: var(--space-5);
+}
+
+.done-heading {
+  margin: 0;
+  font: inherit;
+}
+
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--touch);
+  padding: 0 8px 0 2px;
+  border-radius: var(--radius);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition: color var(--dur-hover) var(--ease-out);
+}
+
+button.done-toggle:hover {
+  color: var(--violet);
+}
+
+.done-toggle .glyph {
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+
+.done-toggle[aria-expanded='false'] .glyph {
+  transform: rotate(-90deg);
+}
+
+.done-count {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.done-tasks {
+  border-top: 1px solid var(--rule);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .done-toggle .glyph {
+    transition: none;
+  }
+}

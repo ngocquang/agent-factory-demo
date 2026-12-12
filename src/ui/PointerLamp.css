@@ -1,0 +1,14 @@
+.lamp {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  background-image: radial-gradient(
+    circle 70vmax at var(--lamp-x) var(--lamp-y),
+    var(--lamp-warm) 0%,
+    rgb(255 248 236 / 0.12) 26%,
+    rgb(255 255 255 / 0) 46%,
+    var(--lamp-dusk) 100%
+  );
+}

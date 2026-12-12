@@ -1,0 +1,6 @@
+.worktrees/
+node_modules/
+dist/
+*.local
+verify-artifacts/
+.DS_Store

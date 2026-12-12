@@ -1,0 +1,113 @@
+.sheet-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-5);
+  padding-bottom: var(--space-4);
+}
+
+.wordmark {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.today {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  color: var(--ink-soft);
+}
+
+.sheet-tools {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  min-width: 0;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.tool-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: var(--touch);
+  min-height: var(--touch);
+  padding: 0 var(--space-3);
+  border-radius: 6px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition:
+    color var(--dur-hover) var(--ease-out),
+    background-color var(--dur-hover) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+
+.tool-button:hover {
+  color: var(--violet);
+  background: var(--violet-wash);
+}
+
+.tool-button:active {
+  transform: scale(0.96);
+}
+
+.tool-button[aria-pressed='true'] {
+  color: var(--violet);
+}
+
+.sound-wave,
+.sound-mute {
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset var(--dur-strike) var(--ease-ink);
+}
+
+.sound-wave {
+  stroke-dashoffset: 1;
+}
+
+.sound-glyph[data-on] .sound-wave {
+  stroke-dashoffset: 0;
+}
+
+.sound-glyph[data-on] .sound-wave-far {
+  transition-delay: 90ms;
+}
+
+.sound-glyph[data-on] .sound-mute {
+  stroke-dashoffset: 1;
+  transition-duration: var(--dur-press);
+}
+
+@media (max-width: 34rem) {
+  .tool-button {
+    padding: 0;
+  }
+
+  .tool-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool-button:active {
+    transform: none;
+  }
+
+  .sound-wave,
+  .sound-mute {
+    transition: none;
+  }
+}

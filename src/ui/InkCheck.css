@@ -1,0 +1,133 @@
+.ink-check {
+  display: grid;
+  place-items: center;
+  width: var(--touch);
+  height: var(--touch);
+  border-radius: 50%;
+}
+
+.ink-check:focus-visible {
+  outline-offset: -4px;
+}
+
+.ink-check-art {
+  width: 26px;
+  height: 26px;
+  overflow: visible;
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.ink-check:active .ink-check-art {
+  transform: scale(0.88);
+}
+
+.ink-check-ring {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  transition: stroke var(--dur-hover) var(--ease-out);
+}
+
+.ink-check-mark {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  stroke-opacity: 0;
+  transition:
+    stroke-opacity var(--dur-hover) var(--ease-out),
+    stroke-dashoffset var(--dur-ui) var(--ease-ink);
+}
+
+.ink-check-bleed {
+  fill: var(--ink);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ink-check:hover .ink-check-ring {
+  stroke: var(--violet);
+}
+
+.ink-check[aria-checked='false']:hover .ink-check-mark {
+  stroke: var(--violet);
+  stroke-dashoffset: 0;
+  stroke-opacity: 0.22;
+}
+
+.ink-check[aria-checked='true'] .ink-check-ring {
+  stroke: var(--ink);
+}
+
+.ink-check[aria-checked='true'] .ink-check-mark {
+  stroke-dashoffset: 0;
+  stroke-opacity: 1;
+}
+
+.ink-check[data-fresh] .ink-check-mark {
+  animation: ink-check-draw 320ms var(--ease-ink) both;
+}
+
+.ink-check[data-fresh] .ink-check-bleed {
+  animation: ink-check-bleed var(--dur-bleed) var(--ease-out) 140ms both;
+}
+
+@keyframes ink-check-draw {
+  0% {
+    stroke-dashoffset: 1;
+    stroke-opacity: 0;
+    stroke-width: 2.4;
+  }
+  6% {
+    stroke-opacity: 1;
+  }
+  70% {
+    stroke-width: 3.1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    stroke-opacity: 1;
+    stroke-width: 2.4;
+  }
+}
+
+@keyframes ink-check-bleed {
+  from {
+    opacity: 0.26;
+    transform: scale(0.45);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-check:active .ink-check-art {
+    transform: none;
+  }
+
+  .ink-check[data-fresh] .ink-check-mark {
+    animation: ink-fade var(--dur-ui) ease-out both;
+  }
+
+  .ink-check[data-fresh] .ink-check-bleed {
+    animation: none;
+  }
+}
+
+@keyframes ink-fade {
+  from {
+    stroke-dashoffset: 0;
+    stroke-opacity: 0;
+  }
+  to {
+    stroke-dashoffset: 0;
+    stroke-opacity: 1;
+  }
+}

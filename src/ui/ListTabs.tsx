@@ -1,0 +1,126 @@
+import { useEffect, useRef, useState } from 'react'
+import type { ListId, ListName, TaskList } from '../domain/types.ts'
+import { openTasks } from '../domain/workspace.ts'
+import { findTab } from '../app/taskDom.ts'
+import { useFocusAfterRender } from '../app/useFocusAfterRender.ts'
+import { DotsGlyph, PlusGlyph } from './icons.tsx'
+import { ListNameField } from './ListNameField.tsx'
+import { Menu } from './Menu.tsx'
+import type { MenuEntry } from './Menu.tsx'
+import './ListTabs.css'
+
+type ListTabsProps = {
+  readonly lists: readonly TaskList[]
+  readonly activeId: ListId
+  readonly onSelect: (id: ListId) => void
+  readonly onAdd: (name: ListName) => void
+  readonly onRename: (id: ListId, name: ListName) => void
+  readonly onDelete: (id: ListId) => void
+}
+
+export function ListTabs({ lists, activeId, onSelect, onAdd, onRename, onDelete }: ListTabsProps) {
+  const [renamingId, setRenamingId] = useState<ListId | null>(null)
+  const [adding, setAdding] = useState(false)
+  const activeRef = useRef<HTMLLIElement>(null)
+  const newTabRef = useRef<HTMLButtonElement>(null)
+  const focusAfterRender = useFocusAfterRender()
+
+  useEffect(() => {
+    activeRef.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }, [activeId])
+
+  return (
+    <nav className="tabs" aria-label="Task lists">
+      <ul className="tab-row">
+        {lists.map((list) => {
+          const active = list.id === activeId
+          const count = openTasks(list).length
+          const entries: MenuEntry[] = [
+            { kind: 'action', key: 'rename', label: 'Rename', onSelect: () => setRenamingId(list.id) },
+          ]
+          if (lists.length > 1) {
+            entries.push({ kind: 'action', key: 'delete', label: 'Delete list', onSelect: () => onDelete(list.id) })
+          }
+          return (
+            <li key={list.id} ref={active ? activeRef : undefined} className="tab-slot" data-active={active || undefined}>
+              {renamingId === list.id ? (
+                <ListNameField
+                  initial={list.name}
+                  label={`Rename list «${list.name}»`}
+                  placeholder="List name"
+                  requireName={false}
+                  onSubmit={(name, byKey) => {
+                    onRename(list.id, name)
+                    setRenamingId(null)
+                    if (byKey) focusAfterRender(() => findTab(list.id))
+                  }}
+                  onCancel={(byKey) => {
+                    setRenamingId(null)
+                    if (byKey) focusAfterRender(() => findTab(list.id))
+                  }}
+                />
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    className="tab"
+                    data-tab-id={list.id}
+                    aria-current={active ? 'page' : undefined}
+                    onClick={() => onSelect(list.id)}
+                    onDoubleClick={() => setRenamingId(list.id)}
+                  >
+                    <span className="tab-name">{list.name}</span>
+                    {count > 0 && (
+                      <span className="tab-count">
+                        <span aria-hidden="true">{count}</span>
+                        <span className="visually-hidden">, {count} open</span>
+                      </span>
+                    )}
+                  </button>
+                  {active && (
+                    <Menu
+                      label={`Options for list «${list.name}»`}
+                      triggerClassName="tab-menu-trigger"
+                      align="start"
+                      trigger={<DotsGlyph />}
+                      entries={entries}
+                    />
+                  )}
+                </>
+              )}
+            </li>
+          )
+        })}
+        <li className="tab-slot tab-slot-new">
+          {adding ? (
+            <ListNameField
+              initial=""
+              label="New list name"
+              placeholder="List name"
+              requireName
+              onSubmit={(name) => {
+                setAdding(false)
+                onAdd(name)
+              }}
+              onCancel={(byKey) => {
+                setAdding(false)
+                if (byKey) focusAfterRender(() => newTabRef.current)
+              }}
+            />
+          ) : (
+            <button
+              ref={newTabRef}
+              type="button"
+              className="tab tab-new"
+              aria-label="Add list"
+              onClick={() => setAdding(true)}
+            >
+              <PlusGlyph />
+              <span className="tab-new-label">List</span>
+            </button>
+          )}
+        </li>
+      </ul>
+    </nav>
+  )
+}

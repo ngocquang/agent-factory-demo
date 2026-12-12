@@ -1,0 +1,79 @@
+.ink-strike {
+  --line-dur: calc(var(--dur-strike) / var(--lines));
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ink-strike path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 0;
+}
+
+.ink-strike-main {
+  stroke-width: 2;
+  stroke-opacity: 0.86;
+}
+
+.ink-strike-dry {
+  stroke-width: 0.9;
+  stroke-opacity: 0.36;
+}
+
+.ink-strike[data-draw] .ink-strike-main {
+  animation: ink-strike-draw var(--line-dur) var(--ease-ink) calc(var(--line) * var(--line-dur)) both;
+}
+
+.ink-strike[data-draw] .ink-strike-dry {
+  animation: ink-strike-draw-dry var(--line-dur) var(--ease-ink) calc(var(--line) * var(--line-dur) + 50ms) both;
+}
+
+@keyframes ink-strike-draw {
+  0% {
+    stroke-dashoffset: 1;
+    stroke-opacity: 0;
+  }
+  5% {
+    stroke-opacity: 0.86;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    stroke-opacity: 0.86;
+  }
+}
+
+@keyframes ink-strike-draw-dry {
+  0% {
+    stroke-dashoffset: 1;
+    stroke-opacity: 0;
+  }
+  5% {
+    stroke-opacity: 0.36;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    stroke-opacity: 0.36;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-strike[data-draw] .ink-strike-main,
+  .ink-strike[data-draw] .ink-strike-dry {
+    animation: ink-strike-fade var(--dur-ui) ease-out both;
+  }
+}
+
+@keyframes ink-strike-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

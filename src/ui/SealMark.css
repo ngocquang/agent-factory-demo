@@ -1,0 +1,73 @@
+.seal-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6) 0 var(--space-4);
+}
+
+.seal {
+  position: relative;
+  width: 108px;
+  height: 108px;
+}
+
+.seal-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.seal-ground {
+  fill: var(--seal);
+}
+
+.seal-frame {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 2.4;
+}
+
+.seal-text {
+  fill: var(--paper);
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.seal-splash {
+  position: absolute;
+  inset: -8%;
+  border: 2px solid var(--seal);
+  border-radius: 14%;
+  opacity: 0;
+  pointer-events: none;
+  animation: seal-splash 480ms var(--ease-out) 120ms both;
+}
+
+@keyframes seal-splash {
+  from {
+    opacity: 0.4;
+    transform: scale(0.82);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.32);
+  }
+}
+
+.seal-note {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: var(--text-hand);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal-splash {
+    display: none;
+  }
+}
