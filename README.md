@@ -1,6 +1,10 @@
 # MyWorks
 
-A demo app built by Agent Factory.
+## About this demo
+
+This repository is a demo for Agent Factory. Agent Factory built MyWorks, the app in this repository.
+
+## The app
 
 **MyWorks** (package `so-muc`) is a single-page todo list app that runs in the browser. Data is stored in `localStorage`, so no backend is needed. The interface is polished and animated: an ink stroke crosses out finished tasks, and confetti falls when every task in a list is done.
 
