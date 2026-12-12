@@ -38,3 +38,4 @@ pnpm test      # run tests
 pnpm lint      # run oxlint
 ```
 Made with Agent Factory.
+Contributions are welcome.
